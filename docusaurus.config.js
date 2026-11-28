@@ -209,8 +209,8 @@ const config = {
                 href: 'https://www.linkedin.com/in/idan-ariav/',
               },
               {
-                label: 'GitHub',
-                href: 'https://github.com/idanariav',
+                label: 'Instagram',
+                href: 'https://www.instagram.com/idan_ariav/',
               },
             ],
           },
