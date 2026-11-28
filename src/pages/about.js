@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import { Container } from '@mui/material';
 import PageHero from '../components/common/PageHero';
 import PillButton from '../components/common/PillButton';
+import Wave from '../components/common/Wave';
 import styles from './about.module.css';
 
 const pillars = [
@@ -62,6 +63,7 @@ export default function About() {
       description="Learn more about Idan Ariav — data analyst, knowledge management consultant, and author of Philosopher's Code."
     >
       <PageHero
+        band
         eyebrow="nice to meet you"
         title="I'm Idan."
         subtitle="A curious thinker with a passion for bringing clarity to how we live, think, and act."
@@ -86,6 +88,7 @@ export default function About() {
         </Container>
       </section>
 
+      <Wave from="var(--paper)" to="var(--aqua)" />
       <section className={styles.connectSection}>
         <Container maxWidth="sm">
           <h2 className={styles.connectTitle}>Let&apos;s connect</h2>

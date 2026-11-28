@@ -24,7 +24,7 @@
 
 /* Pillars section */
 .pillarsSection {
-  padding: 32px 56px 72px;
+  padding: 48px 56px 72px;
   max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
@@ -93,9 +93,8 @@
 
 /* Connect section */
 .connectSection {
-  background: var(--surface);
-  border-top: 2px solid var(--ink);
-  padding: 72px 56px;
+  background: var(--aqua);
+  padding: 56px 56px 72px;
   text-align: center;
 }
 

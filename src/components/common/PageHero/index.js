@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
+import Wave from '../Wave';
 import styles from './styles.module.css';
 
 export default function PageHero({
@@ -14,6 +15,7 @@ export default function PageHero({
   reverse = false,
   visual,
   icon,
+  band = false,
   children,
   className,
 }) {
@@ -23,7 +25,7 @@ export default function PageHero({
     ...(isSplit ? { gridTemplateColumns: columns, gap, alignItems } : {}),
   };
 
-  return (
+  const header = (
     <header
       className={clsx(styles.hero, isSplit ? styles.split : styles.center, className)}
       style={style}
@@ -42,5 +44,15 @@ export default function PageHero({
       </div>
       {isSplit && !reverse && visual && <div className={styles.visual}>{visual}</div>}
     </header>
+  );
+
+  if (!band) return header;
+
+  // `band`: open the page on the sketch aqua, with an inked wave edge down into the page.
+  return (
+    <>
+      <div className={styles.band}>{header}</div>
+      <Wave from="var(--aqua)" to="var(--paper)" />
+    </>
   );
 }

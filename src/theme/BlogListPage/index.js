@@ -25,6 +25,7 @@ export default function BlogListPage(props) {
       <BlogListPageStructuredData {...props} />
       <Layout noFooter>
         <PageHero
+          band
           align="center"
           maxWidth={760}
           icon={<img src={useBaseUrl('/general/newsletter_logo.png')} alt="Philosopher's Code logo" />}

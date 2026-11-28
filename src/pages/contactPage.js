@@ -17,6 +17,7 @@ export default function ContactPage() {
   return (
     <Layout title="Contact" description="Let's get in touch!">
       <PageHero
+        band
         eyebrow="don't be a stranger"
         title="Say hi."
         subtitle="I read everything that lands in my inbox. Write me if you're:"

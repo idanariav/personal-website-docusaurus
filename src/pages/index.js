@@ -19,24 +19,23 @@ const STRIP_COUNT = 12;
 
 function HomepageHero() {
   return (
-    <section className={styles.heroBand}>
-      <PageHero
-        eyebrow="Hi, I'm Idan — I draw ideas"
-        title={<>Big ideas,<br /><span className={styles.titleAccent}>drawn simply.</span></>}
-        subtitle={
-          <>
-            Sketches on who we are, peaceful living, and creative life.
-          </>
-        }
-        visual={<SketchFan items={HERO_FAN} className={styles.heroFan} />}
-      >
-        <NewsletterForm variant="hero" />
-        <div className={styles.finePrint}>
-          Get <strong>Philosopher&apos;s Code</strong>, my newsletter: one idea, one sketch, straight to your inbox.{' '}
-          <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
-        </div>
-      </PageHero>
-    </section>
+    <PageHero
+      band
+      eyebrow="Hi, I'm Idan — I draw ideas"
+      title={<>Big ideas,<br /><span className={styles.titleAccent}>drawn simply.</span></>}
+      subtitle={
+        <>
+          Sketches on who we are, peaceful living, and creative life.
+        </>
+      }
+      visual={<SketchFan items={HERO_FAN} className={styles.heroFan} />}
+    >
+      <NewsletterForm variant="hero" />
+      <div className={styles.finePrint}>
+        Get <strong>Philosopher&apos;s Code</strong>, my newsletter: one idea, one sketch, straight to your inbox.{' '}
+        <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
+      </div>
+    </PageHero>
   );
 }
 
@@ -114,7 +113,6 @@ export default function Home() {
       noFooter
     >
       <HomepageHero />
-      <Wave from="var(--aqua)" to="var(--paper)" />
       <FavoritesBand />
       <Wave from="var(--paper)" to="var(--aqua)" />
       <DistillBand />

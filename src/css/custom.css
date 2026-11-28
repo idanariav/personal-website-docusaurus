@@ -1,34 +1,47 @@
 /**
  * Sketchbook design tokens + Infima overrides.
- * Every colour is lifted from the sketches themselves, so the site reads as part of the drawings:
- * aqua = the sketch background, teal = the dark sketch series, blue = the "distilled idea" diamond,
- * sun = the lightbulb yellow, label = the grey title boxes.
+ * Every colour is lifted from the sketches themselves, so the site reads as part of the drawings.
+ *
+ * Aqua scale: generated in OKLCH from the sketch background (#C7FEFF = 200). Lightness steps evenly,
+ * and the hue eases toward the dark sketch series so that 700 is exactly that teal (#155C68).
+ * Other accents: blue = the "distilled idea" diamond, sun = the lightbulb yellow, label = the grey title boxes.
  */
 :root {
-  --paper: #F3FBFA;
+  --aqua-50: #F2FFFF;
+  --aqua-100: #DEFEFF;
+  --aqua-200: #C7FEFF;
+  --aqua-300: #B6F1F3;
+  --aqua-400: #93D9DD;
+  --aqua-500: #63B3BC;
+  --aqua-600: #358893;
+  --aqua-700: #155C68;
+  --aqua-800: #06454F;
+  --aqua-900: #002F37;
+
+  --paper: var(--aqua-100);
   --surface: #FFFFFF;
-  --aqua: #C7FFF5;
-  --teal: #155C68;
-  --teal-deep: #0F4A55;
+  --aqua: var(--aqua-200);
+  --teal: var(--aqua-700);
+  --teal-deep: var(--aqua-800);
   --ink: #22303A;
   --text-muted: #3D5560;
   --text-faint: #4F6872;
   --accent: #1A64B4;
   --accent-bright: #5BAEF8;
-  --accent-soft: #DDEEFF;
+  --accent-soft: var(--aqua-300);
   --accent-underline: #A9CFF5;
   --sun: #F6D44A;
   --label-bg: #5E6466;
-  --border-soft: #CFE6E3;
+  --border-soft: var(--aqua-300);
 
   --footer-bg: var(--teal);
-  --footer-text: #BFE9E6;
+  --footer-text: var(--aqua-300);
   --footer-heading: #FFFFFF;
   --footer-input-bg: var(--teal-deep);
-  --footer-input-border: #3E8590;
+  --footer-input-border: var(--aqua-600);
   --footer-button: var(--sun);
-  --footer-fine: #9FD3D1;
-  --footer-divider: #2E7480;
+  --footer-fine: var(--aqua-400);
+  --footer-divider: var(--aqua-600);
 
   --font-display: 'Shantell Sans', cursive;
   --font-body: 'Nunito Sans', sans-serif;
@@ -59,7 +72,7 @@
   --ifm-color-primary-lightest: #2F84E0;
 
   --ifm-link-color: var(--accent);
-  --ifm-navbar-background-color: var(--surface);
+  --ifm-navbar-background-color: var(--aqua-50);
   --ifm-menu-color-background-active: var(--accent-soft);
   --ifm-menu-color-active: var(--accent);
   --ifm-font-family-base: var(--font-body);
