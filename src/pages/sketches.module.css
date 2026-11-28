@@ -1,5 +1,35 @@
-.hero {
-  padding-bottom: 24px !important;
+/* Banner — an aqua panel, like a page torn from the sketchbook */
+.banner {
+  max-width: 1088px;
+  margin: 40px auto 24px;
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--aqua);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sticker-lg);
+  box-sizing: border-box;
+}
+
+.bannerTitle {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.bannerSubtitle {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.bannerFan {
+  max-width: 400px;
 }
 
 .heroHint {
@@ -32,9 +62,8 @@
 }
 
 .closingSection {
-  background: var(--surface);
-  border-top: 2px solid var(--ink);
-  padding: 72px 56px;
+  background: var(--aqua);
+  padding: 48px 56px 72px;
 }
 
 .closingInner {
@@ -43,13 +72,10 @@
   text-align: center;
 }
 
-.closingPhoto {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  margin-bottom: 20px;
+.closingGem {
+  width: 64px;
+  height: auto;
+  margin-bottom: 16px;
 }
 
 .closingBlurb {
@@ -64,6 +90,15 @@
 }
 
 @media screen and (max-width: 900px) {
+  .banner {
+    grid-template-columns: 1fr;
+    margin: 24px 24px 16px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .bannerTitle {
+    font-size: 42px;
+  }
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -1,3 +1,16 @@
+/* Hero — sits on the sketch aqua, so the page opens inside the drawings */
+.heroBand {
+  background: var(--aqua);
+}
+
+.titleAccent {
+  color: var(--accent);
+}
+
+.heroFan {
+  width: min(520px, 42vw);
+}
+
 .finePrint {
   font-size: 15px;
   line-height: 1.55;
@@ -18,31 +31,20 @@
   font-style: italic;
 }
 
-/* Sketchbook band */
+/* Favorites — a drifting strip of sketches */
 .sketchbookSection {
-  background: var(--surface);
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  padding: 72px 56px;
-}
-
-.sketchbookInner {
-  max-width: 1168px;
-  margin: 0 auto;
+  background: var(--paper);
+  padding: 64px 0 72px;
 }
 
 .sketchbookHeader {
+  max-width: 1168px;
+  margin: 0 auto 16px;
+  padding: 0 56px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
-  margin-bottom: 40px;
-}
-
-.sketchbookTitle {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 700;
-  margin: 0;
+  box-sizing: border-box;
 }
 
 .seeAllLink {
@@ -53,17 +55,53 @@
   font-size: 17px;
 }
 
-.grid {
+/* Distill — the newsletter, told with the funnel sketch. Same aqua as the drawing, so it needs no frame. */
+.distillBand {
+  background: var(--aqua);
+  padding: 40px 56px 56px;
+}
+
+.distillInner {
+  max-width: 1040px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.distillArt {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+}
+
+.distillText .eyebrow {
+  margin-bottom: 14px;
+}
+
+.distillBody {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 22px 0 0;
+  max-width: 480px;
+}
+
+.distillBody + .distillBody {
+  margin-top: 10px;
+}
+
+.distillForm {
+  margin: 26px 0 16px !important;
 }
 
 /* About strip */
 .aboutStrip {
   max-width: 1168px;
   margin: 0 auto;
-  padding: 80px 56px;
+  padding: 72px 56px 80px;
   display: flex;
   align-items: center;
   gap: 48px;
@@ -108,11 +146,33 @@
 }
 
 @media screen and (max-width: 900px) {
-  .sketchbookSection {
-    padding: 48px 24px;
+  .heroFan {
+    width: min(440px, 88vw);
   }
-  .grid {
+  .sketchbookHeader {
+    padding: 0 24px;
+    flex-wrap: wrap;
+  }
+  .seeAllLink {
+    margin-left: 0;
+  }
+  .distillBand {
+    padding: 32px 24px 48px;
+  }
+  .distillInner {
     grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+  .distillArt {
+    max-width: 240px;
+  }
+  .distillBody {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .distillForm {
+    margin: 26px auto 16px !important;
   }
   .aboutStrip {
     flex-direction: column;

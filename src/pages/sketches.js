@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import PageHero from '../components/common/PageHero';
+import Heading from '@theme/Heading';
+import SketchFan from '../components/common/SketchFan';
+import Wave from '../components/common/Wave';
 import SketchFrame from '../components/common/SketchFrame';
 import SketchLightbox from '../components/common/SketchLightbox';
 import NewsletterForm from '../components/newsletter/NewsletterForm';
 import { sketches as sketchData } from '@site/src/data/sketches';
 import styles from './sketches.module.css';
+
+const BANNER_FAN = ['Mattering', 'Momentum', 'Always Be a Kid'].map((t) => sketchData.find((s) => s.title === t));
 
 const slugify = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -58,7 +62,7 @@ function ClosingSection() {
   return (
     <section id="subscribe" className={styles.closingSection}>
       <div className={styles.closingInner}>
-        <img src={useBaseUrl('/general/profile_photo.jpg')} alt="Idan Ariav" className={styles.closingPhoto} />
+        <img src={useBaseUrl('/general/gem.png')} alt="" className={styles.closingGem} />
         <p className={styles.closingBlurb}>
           I&apos;m Idan — I like turning complicated ideas into simple visuals that spark new ways
           of thinking. If one of these made you pause or smile, there&apos;s more in{' '}
@@ -77,16 +81,18 @@ export default function Sketches() {
       title="Visual Notes"
       description="Life's big questions, answered with a pen — sketches about who we are, peaceful living, and creative life."
     >
-      <PageHero
-        align="center"
-        maxWidth={820}
-        title="Visual Notes"
-        subtitle="Life's big questions, answered with a pen — sketches about who we are, peaceful living, and creative life."
-        className={styles.hero}
-      >
-        <div className={styles.heroHint}>Tap any sketch to see it up close</div>
-      </PageHero>
+      <header className={styles.banner}>
+        <div className={styles.bannerText}>
+          <Heading as="h1" className={styles.bannerTitle}>Visual Notes</Heading>
+          <p className={styles.bannerSubtitle}>
+            Life&apos;s big questions, answered with a pen — sketches about who we are, peaceful living, and creative life.
+          </p>
+          <div className={styles.heroHint}>Tap any sketch to see it up close</div>
+        </div>
+        <SketchFan items={BANNER_FAN} className={styles.bannerFan} />
+      </header>
       <SketchGallery />
+      <Wave from="var(--paper)" to="var(--aqua)" />
       <ClosingSection />
     </Layout>
   );

@@ -3,73 +3,87 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
-import SketchFrame from '../components/common/SketchFrame';
+import SketchFan from '../components/common/SketchFan';
+import SketchStrip from '../components/common/SketchStrip';
 import SketchLightbox from '../components/common/SketchLightbox';
+import LabelHeading from '../components/common/LabelHeading';
+import Wave from '../components/common/Wave';
 import NewsletterForm from '../components/newsletter/NewsletterForm';
 import FullFooter from '../components/footer/FullFooter';
 import { sketches as sketchData } from '@site/src/data/sketches';
 import styles from './index.module.css';
 
+const bySketchTitle = (title) => sketchData.find((s) => s.title === title);
+const HERO_FAN = ['A Rich Mind', 'Naming Gives Power', 'Sunk Cost'].map(bySketchTitle);
+const STRIP_COUNT = 12;
+
 function HomepageHero() {
   return (
-    <PageHero
-      eyebrow="Hi, I'm Idan — I draw ideas"
-      title={<>Big ideas,<br />drawn simply.</>}
-      subtitle={
-        <>
-          Sketches on who we are, peaceful living, and creative life.
-        </>
-      }
-      visual={
-        <SketchFrame
-          src={useBaseUrl('/sketches/naming-a-phenomenon-gives-us-power-over-it-sketch.webp')}
-          alt="Naming gives power — a hand-drawn sketch"
-          caption="Naming Gives Power"
-          captionInside
-          rotate={1.5}
-          size="lg"
-          tape
-        />
-      }
-    >
-      <NewsletterForm variant="hero" />
-      <div className={styles.finePrint}>
-        Get <strong>Philosopher&apos;s Code</strong>, my newsletter: one idea, one sketch, straight to your inbox.{' '}
-        <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
-      </div>
-    </PageHero>
+    <section className={styles.heroBand}>
+      <PageHero
+        eyebrow="Hi, I'm Idan — I draw ideas"
+        title={<>Big ideas,<br /><span className={styles.titleAccent}>drawn simply.</span></>}
+        subtitle={
+          <>
+            Sketches on who we are, peaceful living, and creative life.
+          </>
+        }
+        visual={<SketchFan items={HERO_FAN} className={styles.heroFan} />}
+      >
+        <NewsletterForm variant="hero" />
+        <div className={styles.finePrint}>
+          Get <strong>Philosopher&apos;s Code</strong>, my newsletter: one idea, one sketch, straight to your inbox.{' '}
+          <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
+        </div>
+      </PageHero>
+    </section>
   );
 }
 
 function FavoritesBand() {
-  const featured = sketchData.slice(0, 3);
+  const featured = sketchData.slice(0, STRIP_COUNT);
   const [openIndex, setOpenIndex] = useState(null);
   return (
     <section className={styles.sketchbookSection}>
-      <div className={styles.sketchbookInner}>
-        <div className={styles.sketchbookHeader}>
-          <h2 className={styles.sketchbookTitle}>Some of my favorites</h2>
-          <Link to="/sketches" className={styles.seeAllLink}>See all visuals →</Link>
-        </div>
-        <div className={styles.grid}>
-          {featured.map((sketch, idx) => (
-            <SketchFrame
-              key={sketch.title}
-              src={useBaseUrl(sketch.image)}
-              alt={sketch.title}
-              caption={sketch.title}
-              onClick={() => setOpenIndex(idx)}
-              rotate={idx % 2 === 0 ? -0.8 : 0.7}
-            />
-          ))}
-        </div>
+      <div className={styles.sketchbookHeader}>
+        <LabelHeading>Some of my favorites</LabelHeading>
+        <Link to="/sketches" className={styles.seeAllLink}>See all visuals →</Link>
       </div>
+      <SketchStrip items={featured} onOpen={setOpenIndex} />
       <SketchLightbox
         items={featured}
         index={openIndex}
         onNavigate={setOpenIndex}
         onClose={() => setOpenIndex(null)}
       />
+    </section>
+  );
+}
+
+function DistillBand() {
+  return (
+    <section id="subscribe" className={styles.distillBand}>
+      <div className={styles.distillInner}>
+        <img
+          src={useBaseUrl('/general/distill-funnel.webp')}
+          alt="A funnel full of rough ideas, with a single blue diamond falling out of the bottom"
+          className={styles.distillArt}
+          loading="lazy"
+        />
+        <div className={styles.distillText}>
+          <div className="eyebrow">how every issue is made</div>
+          <LabelHeading tilt={1}>Philosopher&apos;s Code</LabelHeading>
+          <p className={styles.distillBody}>
+            Lots of rough ideas go in. I read, wrestle with them, and keep squeezing until one
+            clear thought is left — then I draw it.
+          </p>
+          <p className={styles.distillBody}>
+            <strong>One idea, one sketch, straight to your inbox.</strong>
+          </p>
+          <NewsletterForm variant="section" buttonLabel="Send me the next one" className={styles.distillForm} />
+          <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
+        </div>
+      </div>
     </section>
   );
 }
@@ -100,9 +114,13 @@ export default function Home() {
       noFooter
     >
       <HomepageHero />
+      <Wave from="var(--aqua)" to="var(--paper)" />
       <FavoritesBand />
+      <Wave from="var(--paper)" to="var(--aqua)" />
+      <DistillBand />
+      <Wave from="var(--aqua)" to="var(--paper)" />
       <AboutStrip />
-      <FullFooter />
+      <FullFooter id={null} />
     </Layout>
   );
 }

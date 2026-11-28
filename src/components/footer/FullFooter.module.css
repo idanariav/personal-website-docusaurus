@@ -18,6 +18,9 @@
 }
 
 .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
@@ -54,11 +57,31 @@
   text-decoration: none;
 }
 
+.gem {
+  width: 34px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px solid var(--footer-divider);
+  padding-top: 20px;
+}
+
 .copyright {
   font-size: 14px;
   color: var(--footer-fine);
-  border-top: 1px solid var(--footer-divider);
-  padding-top: 20px;
+}
+
+.signoff {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--footer-text);
 }
 
 @media (max-width: 900px) {

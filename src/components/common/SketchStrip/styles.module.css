@@ -1,0 +1,96 @@
+.strip {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 0 8px;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+  animation: drift 70s linear infinite;
+}
+
+.strip:hover .track,
+.strip:focus-within .track,
+.paused .track {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.item {
+  flex: 0 0 auto;
+  width: 230px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 8px 4px;
+  box-shadow: var(--shadow-sticker-sm);
+  transform: rotate(var(--tilt));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: zoom-in;
+  font: inherit;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--shadow-sticker-lg);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.caption {
+  display: block;
+  font-size: 21px;
+  padding: 4px 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle {
+  display: block;
+  margin: 28px auto 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .track {
+    animation: none;
+  }
+  .track > [aria-hidden='true'],
+  .toggle {
+    display: none;
+  }
+}

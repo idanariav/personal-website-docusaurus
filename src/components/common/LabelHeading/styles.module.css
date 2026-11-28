@@ -1,0 +1,22 @@
+.label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--label-bg);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 6px 22px 8px;
+  margin: 0;
+  box-shadow: var(--shadow-button);
+  transform: rotate(var(--tilt, 0deg));
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+@media (max-width: 600px) {
+  .label {
+    font-size: 25px;
+  }
+}

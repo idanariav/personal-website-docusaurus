@@ -1,25 +1,34 @@
 /**
- * Warm Paper Studio design tokens + Infima overrides.
+ * Sketchbook design tokens + Infima overrides.
+ * Every colour is lifted from the sketches themselves, so the site reads as part of the drawings:
+ * aqua = the sketch background, teal = the dark sketch series, blue = the "distilled idea" diamond,
+ * sun = the lightbulb yellow, label = the grey title boxes.
  */
 :root {
-  --paper: #F7F3EC;
-  --surface: #FFFDF9;
-  --ink: #2A2430;
-  --text-muted: #574F62;
-  --text-faint: #6E6678;
-  --accent: #7A5AC8;
-  --accent-soft: #EEE8FA;
-  --accent-underline: #D8CCF2;
-  --border-soft: #E4DCCF;
+  --paper: #F3FBFA;
+  --surface: #FFFFFF;
+  --aqua: #C7FFF5;
+  --teal: #155C68;
+  --teal-deep: #0F4A55;
+  --ink: #22303A;
+  --text-muted: #3D5560;
+  --text-faint: #4F6872;
+  --accent: #1A64B4;
+  --accent-bright: #5BAEF8;
+  --accent-soft: #DDEEFF;
+  --accent-underline: #A9CFF5;
+  --sun: #F6D44A;
+  --label-bg: #5E6466;
+  --border-soft: #CFE6E3;
 
-  --footer-bg: #2A2430;
-  --footer-text: #B7AFC8;
-  --footer-heading: #EDE9F5;
-  --footer-input-bg: #3A3346;
-  --footer-input-border: #564E68;
-  --footer-button: #A98BF0;
-  --footer-fine: #8A819E;
-  --footer-divider: #3A3346;
+  --footer-bg: var(--teal);
+  --footer-text: #BFE9E6;
+  --footer-heading: #FFFFFF;
+  --footer-input-bg: var(--teal-deep);
+  --footer-input-border: #3E8590;
+  --footer-button: var(--sun);
+  --footer-fine: #9FD3D1;
+  --footer-divider: #2E7480;
 
   --font-display: 'Shantell Sans', cursive;
   --font-body: 'Nunito Sans', sans-serif;
@@ -27,10 +36,10 @@
 
   --radius-card: 12px;
   --radius-pill: 999px;
-  --shadow-sticker-sm: 5px 6px 0 rgba(42, 36, 48, 0.10);
-  --shadow-sticker-md: 6px 7px 0 rgba(42, 36, 48, 0.12);
-  --shadow-sticker-lg: 8px 10px 0 rgba(42, 36, 48, 0.12);
-  --shadow-button: 3px 3px 0 #2A2430;
+  --shadow-sticker-sm: 5px 6px 0 rgba(34, 48, 58, 0.10);
+  --shadow-sticker-md: 6px 7px 0 rgba(34, 48, 58, 0.12);
+  --shadow-sticker-lg: 8px 10px 0 rgba(34, 48, 58, 0.12);
+  --shadow-button: 3px 3px 0 var(--ink);
 
   /* Infima mapping so stock components inherit the new look */
   --ifm-background-color: var(--paper);
@@ -41,13 +50,13 @@
   --ifm-color-emphasis-600: var(--text-faint);
   --ifm-color-emphasis-700: var(--text-muted);
 
-  --ifm-color-primary: #7A5AC8;
-  --ifm-color-primary-dark: #6947BC;
-  --ifm-color-primary-darker: #6242B1;
-  --ifm-color-primary-darkest: #513692;
-  --ifm-color-primary-light: #8B6DD1;
-  --ifm-color-primary-lighter: #9278D5;
-  --ifm-color-primary-lightest: #AC98E0;
+  --ifm-color-primary: #1A64B4;
+  --ifm-color-primary-dark: #175AA2;
+  --ifm-color-primary-darker: #165599;
+  --ifm-color-primary-darkest: #12467E;
+  --ifm-color-primary-light: #1D6EC6;
+  --ifm-color-primary-lighter: #1E73CF;
+  --ifm-color-primary-lightest: #2F84E0;
 
   --ifm-link-color: var(--accent);
   --ifm-navbar-background-color: var(--surface);
@@ -208,4 +217,14 @@ strong {
 }
 .note-section-card img {
   border-radius: 4px;
+}
+
+/* Navbar CTA — a little sticker that lights up like the lightbulb */
+.navbar__link--cta {
+  box-shadow: var(--shadow-button);
+  transition: background 0.15s ease;
+}
+.navbar__link--cta:hover {
+  background: var(--sun);
+  color: var(--ink) !important;
 }
