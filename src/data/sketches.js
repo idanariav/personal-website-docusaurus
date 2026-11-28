@@ -2,7 +2,7 @@
  * Sketches gallery data.
  * Add entries here to populate the Visual Notes gallery page.
  * Images are served from /static/sketches/ — e.g. "/sketches/life-is-change-sketch.webp".
- * The first three entries are shown on the homepage under "Some of my favorites".
+ * The first 12 entries drift across the homepage under "Some of my favorites" (STRIP_COUNT in src/pages/index.js).
  * Clicking a sketch opens it in a lightbox. `idea` (optional) is the one-line idea shown under it,
  * `link` (optional) adds a "Read the full idea" link to the vault note.
  */
