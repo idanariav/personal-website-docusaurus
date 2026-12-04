@@ -138,9 +138,9 @@ export default function Home() {
     >
       <HomepageHero />
       <FavoritesBand />
-      <Wave from="var(--paper)" to="var(--aqua)" />
+      <Wave from="var(--paper)" to="var(--sketch-bg)" />
       <DistillBand />
-      <Wave from="var(--aqua)" to="var(--paper)" />
+      <Wave from="var(--sketch-bg)" to="var(--paper)" />
       <ServicesBand />
       <AboutStrip />
       <FullFooter id={null} />

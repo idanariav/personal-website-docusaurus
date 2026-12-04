@@ -20,7 +20,10 @@
 
   --paper: var(--aqua-100);
   --surface: #FFFFFF;
-  --aqua: var(--aqua-200);
+  /* Bands sit one step deeper than the sketches, so framed sketches read as lighter pages lifted off them */
+  --aqua: var(--aqua-300);
+  /* The exact sketch background — only for unframed drawings that should melt into their section */
+  --sketch-bg: var(--aqua-200);
   --teal: var(--aqua-700);
   --teal-deep: var(--aqua-800);
   --ink: #22303A;

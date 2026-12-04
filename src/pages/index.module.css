@@ -52,7 +52,7 @@
 
 /* Distill — the newsletter, told with the funnel sketch. Same aqua as the drawing, so it needs no frame. */
 .distillBand {
-  background: var(--aqua);
+  background: var(--sketch-bg);
   padding: 40px 56px 56px;
 }
 
