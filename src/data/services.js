@@ -1,0 +1,53 @@
+/**
+ * Illustration services, shown on /work-with-me and in the homepage "work with me" band.
+ * `slug` is also the value of the contact form's "What's this about?" dropdown,
+ * so /contactPage?topic=<slug> opens the form with that service already selected.
+ * `samples` are existing sketches that show the kind of work (one image, or three for a series).
+ */
+export const services = [
+  {
+    slug: 'idea-visuals',
+    title: 'Visuals for your ideas',
+    short: 'One idea, one sketch — for your post, article, or newsletter.',
+    body: 'You have an idea worth sharing; I turn it into a single sketch that makes it easy to grasp and hard to forget.',
+    goodFor: ['Social posts', 'Articles', 'Newsletters'],
+    samples: ['/sketches/naming-a-phenomenon-gives-us-power-over-it-sketch.webp'],
+    sampleAlt: 'Naming gives power — a scary unknown shape next to a creature caught in a ball',
+  },
+  {
+    slug: 'presentation-visuals',
+    title: 'Presentation & talk visuals',
+    short: 'Visual metaphors for your keynote, workshop, or pitch deck.',
+    body: 'A set of visuals for your talk, so your slides show the idea instead of listing it — and your audience leaves remembering it.',
+    goodFor: ['Keynotes', 'Workshops', 'Pitch decks'],
+    samples: ['/sketches/insight-collection-sketch.webp'],
+    sampleAlt: 'Capture — a magnet pulling in a book, a page of notes, and a microphone',
+  },
+  {
+    slug: 'book-illustrations',
+    title: 'Book illustrations',
+    short: 'Chapter openers and concept illustrations for non-fiction books.',
+    body: "Illustrations that carry your book's ideas rather than just decorate the page — from chapter openers to the key concepts readers come back to.",
+    goodFor: ['Chapter openers', 'Concept illustrations', 'Diagrams'],
+    samples: ['/sketches/grit-book-sketch.webp'],
+    sampleAlt: 'Without grit, with grit — two figures digging, only one reaching the diamond',
+  },
+  {
+    slug: 'book-summaries',
+    title: 'Visual book summaries',
+    short: "A short series of sketches capturing your book's key ideas.",
+    body: "Your book's big ideas, distilled into a handful of sketches — ready to share at launch, gift to readers, or feature in your newsletter.",
+    goodFor: ['Launch posts', 'Reader gifts', 'Newsletter features'],
+    samples: [
+      '/sketches/mattering-book-1-sketch.webp',
+      '/sketches/mattering-book-2-sketch.webp',
+      '/sketches/mattering-book-3-sketch.webp',
+    ],
+    sampleAlt: 'Three sketches from a visual summary of the book Mattering',
+  },
+];
+
+/** Dropdown value for an enquiry that hasn't picked a service yet (the general "work with me" buttons). */
+export const GENERAL_PROJECT = { slug: 'visuals-project', title: "A visuals project (not sure which kind yet)" };
+
+export const contactHref = (slug = GENERAL_PROJECT.slug) => `/contactPage?topic=${slug}`;

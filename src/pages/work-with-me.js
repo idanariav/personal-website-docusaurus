@@ -1,0 +1,72 @@
+import Layout from '@theme/Layout';
+import PageHero from '../components/common/PageHero';
+import PillButton from '../components/common/PillButton';
+import SketchFan from '../components/common/SketchFan';
+import LabelHeading from '../components/common/LabelHeading';
+import Wave from '../components/common/Wave';
+import ServiceCard from '../components/services/ServiceCard';
+import { services, contactHref } from '@site/src/data/services';
+import styles from './work-with-me.module.css';
+
+const HERO_FAN = [services[2], services[0], services[1]].map((s) => ({ image: s.samples[0], title: s.sampleAlt }));
+
+const STEPS = [
+  { label: 'Share', body: 'Tell me about your idea, who it is for, and where the visuals will live.' },
+  { label: 'Sketch', body: 'I turn the core of it into rough visual concepts for you to react to.' },
+  { label: 'Refine', body: 'We pick a direction together and polish it until it feels right.' },
+  { label: 'Deliver', body: 'You get the final, high-resolution files, ready to use.' },
+];
+
+export default function WorkWithMe() {
+  return (
+    <Layout
+      title="Work with me"
+      description="Custom hand-drawn visuals for your ideas, presentations, and books — in the same simple style as my sketches and newsletter."
+    >
+      <PageHero
+        band
+        eyebrow="beyond the newsletter"
+        title={<>Your ideas,<br /><span className={styles.titleAccent}>drawn simply.</span></>}
+        subtitle="The same hand-drawn style as my sketches and newsletter — made for your post, your talk, or your book."
+        visual={<SketchFan items={HERO_FAN} className={styles.heroFan} />}
+      >
+        <PillButton variant="primary" to={contactHref()}>Tell me about your project</PillButton>
+      </PageHero>
+
+      <section className={styles.servicesSection}>
+        <LabelHeading>What I can draw for you</LabelHeading>
+        <div className={styles.servicesGrid}>
+          {services.map((service, idx) => (
+            <ServiceCard key={service.slug} service={service} tilt={idx % 2 === 0 ? -0.4 : 0.4} />
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.stepsSection}>
+        <LabelHeading tilt={1}>How it works</LabelHeading>
+        <ol className={styles.steps}>
+          {STEPS.map((step, idx) => (
+            <li key={step.label} className={styles.step}>
+              <span className={styles.stepNumber} aria-hidden="true">{idx + 1}</span>
+              <h3 className={styles.stepLabel}>{step.label}</h3>
+              <p className={styles.stepBody}>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Wave from="var(--paper)" to="var(--aqua)" />
+      <section className={styles.ctaSection}>
+        <div className="eyebrow">no brief needed</div>
+        <h2 className={styles.ctaTitle}>Have an idea that needs a picture?</h2>
+        <p className={styles.ctaBody}>
+          Tell me a little about it, and we&apos;ll figure out the scope together.
+        </p>
+        <div className={styles.ctaRow}>
+          <PillButton variant="primary" to={contactHref()}>Tell me about your project</PillButton>
+          <PillButton variant="secondary" to="/sketches">See more of my sketches</PillButton>
+        </div>
+      </section>
+    </Layout>
+  );
+}

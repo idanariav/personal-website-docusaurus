@@ -48,6 +48,21 @@
   text-decoration: none;
 }
 
+.commission {
+  margin: 36px auto 0;
+  padding-top: 24px;
+  border-top: 2px dashed var(--aqua-400);
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.commissionLink {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .gallerySection {
   max-width: 1200px;
   margin: 0 auto;
@@ -102,7 +117,22 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .gallerySection {
+  .commission {
+  margin: 36px auto 0;
+  padding-top: 24px;
+  border-top: 2px dashed var(--aqua-400);
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.commissionLink {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gallerySection {
     padding: 24px 24px 48px;
   }
 }

@@ -10,6 +10,9 @@ import LabelHeading from '../components/common/LabelHeading';
 import Wave from '../components/common/Wave';
 import NewsletterForm from '../components/newsletter/NewsletterForm';
 import FullFooter from '../components/footer/FullFooter';
+import PillButton from '../components/common/PillButton';
+import ServiceCard from '../components/services/ServiceCard';
+import { services } from '@site/src/data/services';
 import { sketches as sketchData } from '@site/src/data/sketches';
 import styles from './index.module.css';
 
@@ -87,6 +90,27 @@ function DistillBand() {
   );
 }
 
+function ServicesBand() {
+  return (
+    <section className={styles.servicesSection}>
+      <div className={styles.sketchbookHeader}>
+        <div>
+          <div className="eyebrow">beyond the newsletter</div>
+          <LabelHeading>I can draw your ideas, too</LabelHeading>
+        </div>
+      </div>
+      <div className={styles.servicesGrid}>
+        {services.map((service, idx) => (
+          <ServiceCard key={service.slug} service={service} compact tilt={idx % 2 === 0 ? -0.6 : 0.6} />
+        ))}
+      </div>
+      <div className={styles.servicesCta}>
+        <PillButton variant="primary" to="/work-with-me">See how we can work together</PillButton>
+      </div>
+    </section>
+  );
+}
+
 function AboutStrip() {
   return (
     <section className={styles.aboutStrip}>
@@ -117,6 +141,7 @@ export default function Home() {
       <Wave from="var(--paper)" to="var(--aqua)" />
       <DistillBand />
       <Wave from="var(--aqua)" to="var(--paper)" />
+      <ServicesBand />
       <AboutStrip />
       <FullFooter id={null} />
     </Layout>

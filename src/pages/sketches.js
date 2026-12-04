@@ -70,6 +70,10 @@ function ClosingSection() {
         </p>
         <NewsletterForm variant="section" className={styles.closingForm} />
         <Link to="/blog" className={styles.pastIssues}>Read past issues →</Link>
+        <p className={styles.commission}>
+          Want a sketch like these for your own idea, talk, or book?{' '}
+          <Link to="/work-with-me" className={styles.commissionLink}>Let&apos;s work together →</Link>
+        </p>
       </div>
     </section>
   );

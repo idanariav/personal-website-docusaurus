@@ -1,0 +1,142 @@
+.titleAccent {
+  color: var(--accent);
+}
+
+.heroFan {
+  width: min(500px, 40vw);
+}
+
+/* Services */
+.servicesSection {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 48px 56px 24px;
+  box-sizing: border-box;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  margin-top: 36px;
+}
+
+/* How it works — four numbered stops along a dashed pencil line */
+.stepsSection {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 56px 56px 72px;
+  box-sizing: border-box;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: 12%;
+  right: 12%;
+  border-top: 2.5px dashed var(--ink);
+  opacity: 0.35;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--sun);
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-button);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.stepLabel {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+.stepBody {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 auto;
+  max-width: 240px;
+}
+
+/* Closing call to action */
+.ctaSection {
+  background: var(--aqua);
+  padding: 48px 56px 80px;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  margin: 8px 0 14px;
+}
+
+.ctaBody {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 30px;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media screen and (max-width: 900px) {
+  .heroFan {
+    width: min(420px, 88vw);
+  }
+  .servicesSection,
+  .stepsSection {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 20px;
+  }
+  .steps::before {
+    display: none;
+  }
+  .ctaSection {
+    padding: 40px 24px 64px;
+  }
+  .ctaTitle {
+    font-size: 28px;
+  }
+}

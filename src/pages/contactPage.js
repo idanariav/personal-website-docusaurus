@@ -5,6 +5,7 @@ import Contact from '../components/contact/Contact';
 import styles from './contactPage.module.css';
 
 const REASONS = [
+  'Looking for custom visuals for your ideas, talk, or book',
   'Exploring collaborations or opportunities',
   'Setting up a personal or team knowledge system',
   'Sharing feedback, questions, or just starting a conversation',

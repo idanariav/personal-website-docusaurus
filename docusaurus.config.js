@@ -159,6 +159,11 @@ const config = {
             position: 'left',
           },
           {
+            to: '/work-with-me',
+            label: 'Work with me',
+            position: 'left',
+          },
+          {
             to: '/docs/welcome',
             label: 'Knowledge Vault',
             position: 'left',
@@ -190,6 +195,10 @@ const config = {
               {
                 label: 'Past issues',
                 to: '/blog',
+              },
+              {
+                label: 'Work with me',
+                to: '/work-with-me',
               },
               {
                 label: 'Knowledge Vault',

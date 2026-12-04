@@ -92,6 +92,26 @@
   margin: 26px 0 16px !important;
 }
 
+/* Services — the same sketchbook cards, pointing to /work-with-me */
+.servicesSection {
+  padding: 64px 0 24px;
+}
+
+.servicesGrid {
+  max-width: 1168px;
+  margin: 20px auto 0;
+  padding: 0 56px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+.servicesCta {
+  text-align: center;
+  margin-top: 40px;
+}
+
 /* About strip */
 .aboutStrip {
   max-width: 1168px;
@@ -185,6 +205,11 @@
   .distillForm {
     margin: 26px auto 16px !important;
   }
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+    gap: 20px;
+  }
   .aboutStrip {
     flex-direction: column;
     text-align: center;
@@ -192,5 +217,11 @@
   }
   .aboutLinks {
     justify-content: center;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
   }
 }
