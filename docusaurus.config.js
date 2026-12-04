@@ -155,7 +155,7 @@ const config = {
           },
           {
             to: '/blog',
-            label: 'Past issues',
+            label: 'Newsletter',
             position: 'left',
           },
           {
