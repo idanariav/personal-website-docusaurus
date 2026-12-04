@@ -193,7 +193,7 @@ const config = {
                 to: '/sketches',
               },
               {
-                label: 'Past issues',
+                label: 'Newsletter',
                 to: '/blog',
               },
               {
