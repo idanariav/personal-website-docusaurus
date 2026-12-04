@@ -140,6 +140,22 @@
   text-decoration: none;
 }
 
+/* Link hover — sun-yellow highlighter swipe (matches the site-wide link hover) */
+.finePrintLink,
+.seeAllLink,
+.aboutLink {
+  border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.finePrintLink:hover,
+.seeAllLink:hover,
+.aboutLink:hover {
+  background-color: var(--sun);
+  box-shadow: 0 0 0 3px var(--sun);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 @media screen and (max-width: 900px) {
   .heroFan {
     width: min(440px, 88vw);

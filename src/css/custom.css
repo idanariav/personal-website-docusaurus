@@ -241,3 +241,25 @@ strong {
   background: var(--sun);
   color: var(--ink) !important;
 }
+
+/* Link hover — a sun-yellow highlighter swipe (the light-surface twin of the footer's yellow hover) */
+.navbar__link,
+.menu__link,
+.table-of-contents__link,
+.breadcrumbs__link,
+.theme-doc-markdown a:not(.button) {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.navbar__link:not(.navbar__link--cta):hover,
+.menu__link:not(.menu__link--active):hover,
+.table-of-contents__link:hover,
+.theme-doc-breadcrumbs .breadcrumbs__link:hover,
+.theme-doc-markdown a:not(.button):hover {
+  background-color: var(--sun);
+  color: var(--ink);
+  text-decoration: none;
+}
+.navbar__link:not(.navbar__link--cta):hover,
+.table-of-contents__link:hover {
+  border-radius: 6px;
+}

@@ -12,11 +12,20 @@
   text-decoration: none;
   cursor: pointer;
   box-sizing: border-box;
-  transition: transform 120ms ease;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .pill:hover {
   text-decoration: none;
+  background: var(--sun);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .primary {

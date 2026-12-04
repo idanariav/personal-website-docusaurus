@@ -212,6 +212,10 @@ const config = {
                 label: 'Instagram',
                 href: 'https://www.instagram.com/idan_ariav/',
               },
+              {
+                label: 'Facebook',
+                href: 'https://www.facebook.com/IdanVisuals/',
+              },
             ],
           },
         ],

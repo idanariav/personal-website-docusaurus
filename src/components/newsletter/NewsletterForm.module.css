@@ -78,6 +78,21 @@
   padding: 14px 28px;
   font-size: 16px;
   box-shadow: var(--shadow-button);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.hero .button:hover:not(:disabled),
+.section .button:hover:not(:disabled) {
+  background: var(--sun);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.hero .button:active:not(:disabled),
+.section .button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .section {
@@ -106,4 +121,10 @@
   border: none;
   padding: 10px 22px;
   font-size: 15px;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.footer .button:hover:not(:disabled) {
+  background: var(--footer-heading);
+  transform: translateY(-1px);
 }

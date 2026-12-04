@@ -10,7 +10,7 @@ export default function Footer() {
   const links = [
     { label: 'Home', to: '/' },
     ...(exploreGroup?.items ?? []),
-    ...(elsewhereGroup?.items ?? []).slice(0, 2),
+    ...(elsewhereGroup?.items ?? []),
   ];
 
   return (
