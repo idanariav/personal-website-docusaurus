@@ -9,6 +9,7 @@ import SketchFrame from '../components/common/SketchFrame';
 import SketchLightbox from '../components/common/SketchLightbox';
 import NewsletterForm from '../components/newsletter/NewsletterForm';
 import { sketches as sketchData } from '@site/src/data/sketches';
+import { reveal } from '../components/common/reveal';
 import styles from './sketches.module.css';
 
 const BANNER_FAN = ['Mattering', 'Momentum', 'Always Be a Kid'].map((t) => sketchData.find((s) => s.title === t));
@@ -43,14 +44,15 @@ function SketchGallery() {
     <section className={styles.gallerySection}>
       <div className={styles.grid}>
         {sketchData.map((sketch, idx) => (
-          <SketchFrame
-            key={sketch.title}
-            src={useBaseUrl(sketch.image)}
-            alt={sketch.title}
-            caption={sketch.title}
-            onClick={() => open(idx)}
-            rotate={idx % 2 === 0 ? -0.7 : 0.7}
-          />
+          <div key={sketch.title} {...reveal((idx % 3) * 90)}>
+            <SketchFrame
+              src={useBaseUrl(sketch.image)}
+              alt={sketch.title}
+              caption={sketch.title}
+              onClick={() => open(idx)}
+              rotate={idx % 2 === 0 ? -0.7 : 0.7}
+            />
+          </div>
         ))}
       </div>
       <SketchLightbox items={sketchData} index={openIndex} onNavigate={open} onClose={close} />
@@ -66,7 +68,7 @@ function ClosingSection() {
         <p className={styles.closingBlurb}>
           I&apos;m Idan — I like turning complicated ideas into simple visuals that spark new ways
           of thinking. If one of these made you pause or smile, there&apos;s more in{' '}
-          <strong>Philosopher&apos;s Code</strong>, my newsletter: one idea, one sketch, straight to your inbox.
+          <strong>The Idea Sketchbook</strong>, my newsletter: one idea, one sketch, straight to your inbox.
         </p>
         <NewsletterForm variant="section" className={styles.closingForm} />
         <Link to="/blog" className={styles.pastIssues}>Read past issues →</Link>

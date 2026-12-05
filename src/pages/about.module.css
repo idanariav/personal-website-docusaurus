@@ -37,6 +37,10 @@
   align-items: stretch;
 }
 
+.pillarsGrid > div {
+  display: flex;
+}
+
 .pillarCard {
   background: var(--surface);
   border: 2px solid var(--ink);

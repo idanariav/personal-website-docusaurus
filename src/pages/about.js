@@ -4,6 +4,7 @@ import { Container } from '@mui/material';
 import PageHero from '../components/common/PageHero';
 import PillButton from '../components/common/PillButton';
 import Wave from '../components/common/Wave';
+import { reveal } from '../components/common/reveal';
 import styles from './about.module.css';
 
 const pillars = [
@@ -18,7 +19,7 @@ const pillars = [
   },
   {
     kicker: 'the code',
-    title: "Philosopher's Code",
+    title: "The Idea Sketchbook",
     body: "Each sketch comes from somewhere — a newsletter exploring who we are, peaceful living, and creative life, translating timeless questions into practical insights.",
     linkLabel: 'Read the latest issue →',
     linkHref: '/blog',
@@ -60,7 +61,7 @@ export default function About() {
   return (
     <Layout
       title="About Me"
-      description="Learn more about Idan Ariav — data analyst, knowledge management consultant, and author of Philosopher's Code."
+      description="Learn more about Idan Ariav — data analyst, knowledge management consultant, and author of The Idea Sketchbook."
     >
       <PageHero
         band
@@ -82,7 +83,9 @@ export default function About() {
         <Container maxWidth="lg">
           <div className={styles.pillarsGrid}>
             {pillars.map((pillar, idx) => (
-              <PillarCard key={pillar.title} {...pillar} rotate={idx % 2 === 0 ? -0.5 : 0.6} />
+              <div key={pillar.title} {...reveal(idx * 110)}>
+                <PillarCard {...pillar} rotate={idx % 2 === 0 ? -0.5 : 0.6} />
+              </div>
             ))}
           </div>
         </Container>

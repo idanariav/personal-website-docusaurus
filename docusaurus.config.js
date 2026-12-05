@@ -46,6 +46,8 @@ const config = {
     locales: ['en'],
   },
 
+  clientModules: [require.resolve('./src/clientModules/reveal.js')],
+
   stylesheets: [
     { href: 'https://fonts.googleapis.com', rel: 'preconnect' },
     { href: 'https://fonts.gstatic.com', rel: 'preconnect', crossorigin: 'anonymous' },
@@ -115,7 +117,7 @@ const config = {
       // Declare some <meta> tags
       metadata: [
         { name: 'keywords', content: 'visual notes, sketches, drawn ideas, practical philosophy, newsletter, who we are, peaceful living, creative life' },
-        { name: 'description', content: 'Big ideas, drawn simply. Hand-drawn sketches on who we are, peaceful living, and creative life — plus Philosopher\'s Code, a newsletter with one idea and one sketch per issue.' },
+        { name: 'description', content: 'Big ideas, drawn simply. Hand-drawn sketches on who we are, peaceful living, and creative life — plus The Idea Sketchbook, a newsletter with one idea and one sketch per issue.' },
         { name: 'author', content: 'Idan Ariav' },
         { name: 'robots', content: 'index, follow' }, // Allow indexing
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }, // Helps with responsive design

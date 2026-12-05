@@ -6,6 +6,7 @@ import LabelHeading from '../components/common/LabelHeading';
 import Wave from '../components/common/Wave';
 import ServiceCard from '../components/services/ServiceCard';
 import { services, contactHref } from '@site/src/data/services';
+import { reveal } from '../components/common/reveal';
 import styles from './work-with-me.module.css';
 
 const HERO_FAN = [services[2], services[0], services[1]].map((s) => ({ image: s.samples[0], title: s.sampleAlt }));
@@ -34,19 +35,25 @@ export default function WorkWithMe() {
       </PageHero>
 
       <section className={styles.servicesSection}>
-        <LabelHeading>What I can draw for you</LabelHeading>
+        <div {...reveal()}>
+          <LabelHeading>What I can draw for you</LabelHeading>
+        </div>
         <div className={styles.servicesGrid}>
           {services.map((service, idx) => (
-            <ServiceCard key={service.slug} service={service} tilt={idx % 2 === 0 ? -0.4 : 0.4} />
+            <div key={service.slug} {...reveal((idx % 2) * 120)}>
+              <ServiceCard service={service} index={idx} tilt={idx % 2 === 0 ? -0.4 : 0.4} />
+            </div>
           ))}
         </div>
       </section>
 
       <section className={styles.stepsSection}>
-        <LabelHeading tilt={1}>How it works</LabelHeading>
+        <div {...reveal()}>
+          <LabelHeading tilt={1}>How it works</LabelHeading>
+        </div>
         <ol className={styles.steps}>
           {STEPS.map((step, idx) => (
-            <li key={step.label} className={styles.step}>
+            <li key={step.label} className={styles.step} {...reveal(idx * 120)}>
               <span className={styles.stepNumber} aria-hidden="true">{idx + 1}</span>
               <h3 className={styles.stepLabel}>{step.label}</h3>
               <p className={styles.stepBody}>{step.body}</p>

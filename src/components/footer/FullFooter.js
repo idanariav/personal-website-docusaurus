@@ -22,7 +22,7 @@ export default function FullFooter({ id = 'subscribe' }) {
             <div className={styles.about}>
               <div className={styles.wordmark}>
                 <img src={gemSrc} alt="" className={styles.gem} />
-                Philosopher&apos;s Code
+                The Idea Sketchbook
               </div>
               <p className={styles.tagline}>One idea, one sketch, straight to your inbox.</p>
               <NewsletterForm variant="footer" />

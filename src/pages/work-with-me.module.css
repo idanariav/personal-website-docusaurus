@@ -70,6 +70,39 @@
   color: var(--ink);
 }
 
+/* The numbers hop one after another — a little wave travelling along the line */
+@media (prefers-reduced-motion: no-preference) {
+  .stepNumber {
+    animation: hop 4.8s ease-in-out infinite;
+  }
+  .step:nth-child(2) .stepNumber {
+    animation-delay: 0.25s;
+  }
+  .step:nth-child(3) .stepNumber {
+    animation-delay: 0.5s;
+  }
+  .step:nth-child(4) .stepNumber {
+    animation-delay: 0.75s;
+  }
+}
+
+@keyframes hop {
+  0%,
+  16%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  6% {
+    translate: 0 -12px;
+    rotate: -8deg;
+  }
+  11% {
+    translate: 0 0;
+    rotate: 4deg;
+  }
+}
+
 .stepLabel {
   font-family: var(--font-display);
   font-size: 22px;

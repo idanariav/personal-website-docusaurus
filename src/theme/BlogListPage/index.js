@@ -28,9 +28,9 @@ export default function BlogListPage(props) {
           band
           align="center"
           maxWidth={760}
-          icon={<img src={useBaseUrl('/general/newsletter_logo.png')} alt="Philosopher's Code logo" />}
+          icon={<img src={useBaseUrl('/general/newsletter_logo.png')} alt="The Idea Sketchbook logo" />}
           eyebrow="the newsletter archive"
-          title="Philosopher's Code"
+          title="The Idea Sketchbook"
           subtitle="Short essays on who we are, peaceful living, and creative life — each with a sketch. Read a few, then get the next one in your inbox."
         />
         {isFirstPage && featured && <FeaturedIssue item={featured} />}
