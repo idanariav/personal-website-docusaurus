@@ -171,10 +171,10 @@
   0%,
   44% {
     opacity: 1;
-    translate: -210px 120px;
+    translate: -242px 178px;
   }
   44.5% {
-    translate: -210px 120px;
+    translate: -242px 178px;
     animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
   }
   60% {
@@ -182,17 +182,17 @@
   }
   76% {
     opacity: 0;
-    translate: 148px -84px;
+    translate: 137px -101px;
   }
   76.1%,
   84% {
     opacity: 0;
-    translate: -210px 120px;
+    translate: -242px 178px;
   }
   96%,
   100% {
     opacity: 1;
-    translate: -210px 120px;
+    translate: -242px 178px;
   }
 }
 @keyframes chip-c {
