@@ -21,6 +21,24 @@ const config = {
   headTags: [
     { tagName: 'link', attributes: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' } },
     { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+    // Structured data (JSON-LD) describing the site's author, for search engines
+    {
+      tagName: 'script', // Tells Docusaurus to create a <script> tag
+      attributes: {
+        type: 'application/ld+json', // Specifies this is JSON-LD (structured data, not executable JS)
+      },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org', // Tells the parser to use Schema.org's vocabulary
+        '@type': 'Person',               // You're describing a "Person" type (vs Organization, Article, etc.)
+        name: 'Idan Ariav',               // Your full name
+        url: 'https://idanariav.com/',     // Your personal website or portfolio
+        sameAs: [                        // Other web profiles associated with you
+          'https://www.linkedin.com/in/idan-ariav/',
+          'https://www.instagram.com/idan_ariav/'
+        ],
+        jobTitle: 'Data Analyst, Knowledge Management Consultant',        // Your role or profession
+      })
+    },
   ],
 
   // Set the production url of your site here
@@ -131,25 +149,6 @@ const config = {
         { name: 'og:image', content: 'https://idanariav.com/general/website-social-card.png' },
         { name: 'og:url', content: 'https://idanariav.com/' },
         { name: 'og:type', content: 'website' }],
-      headTags: [
-        // Declare some json-ld structured data
-        {
-      tagName: 'script', // Tells Docusaurus to create a <script> tag
-      attributes: {
-        type: 'application/ld+json', // Specifies this is JSON-LD (structured data, not executable JS)
-      },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org', // Tells the parser to use Schema.org's vocabulary
-        '@type': 'Person',               // You're describing a "Person" type (vs Organization, Article, etc.)
-        name: 'Idan Ariav',               // Your full name
-        url: 'https://idanariav.com/',     // Your personal website or portfolio
-        sameAs: [                        // Other web profiles associated with you
-          'https://www.linkedin.com/in/idan-ariav/',
-          'https://www.instagram.com/idan_ariav/'
-        ],
-        jobTitle: 'Data Analyst, Knowledge Management Consultant',        // Your role or profession
-      })
-    }],
       image: "general/website-social-card.png",
       navbar: {
         hideOnScroll: false,
