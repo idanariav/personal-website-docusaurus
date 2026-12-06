@@ -137,14 +137,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Same 4s cycle as the drawing, so the twinkles flash just after the hammer strikes */
   .sparkle {
-    animation: twinkle 3.6s ease-in-out infinite;
+    animation: twinkle 4s ease-in-out infinite;
+    animation-delay: -0.8s;
   }
   .sparkleB {
-    animation-delay: 1.2s;
+    animation-delay: -0.4s;
   }
   .sparkleC {
-    animation-delay: 2.4s;
+    animation-delay: 0s;
   }
 }
 

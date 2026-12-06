@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
 import SketchFan from '../components/common/SketchFan';
+import IdeationSketch from '../components/common/IdeationSketch';
 import SketchStrip from '../components/common/SketchStrip';
 import SketchLightbox from '../components/common/SketchLightbox';
 import LabelHeading from '../components/common/LabelHeading';
@@ -76,11 +77,9 @@ function DistillBand() {
     <section id="subscribe" className={styles.distillBand}>
       <div className={styles.distillInner} {...reveal()}>
         <div className={styles.distillArt}>
-          <img
-            src={useBaseUrl('/general/ideation-system.webp')}
-            alt="A pencil, struck like a chisel, chips away at a dark rock of ideas to reveal a blue gem inside"
+          <IdeationSketch
             className={styles.funnel}
-            loading="lazy"
+            label="A pencil, struck by a hammer like a chisel, chips away at a dark rock of ideas to reveal a blue gem inside"
           />
           {/* Twinkles over the gem the pencil has just uncovered */}
           <span className={styles.gemSlot} aria-hidden="true">
