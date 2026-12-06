@@ -100,17 +100,13 @@
   width: 100%;
 }
 
-/* Position and size match the diamond's place in the original drawing */
+/* Matches the gem's place in the drawing, so the twinkles land around it */
 .gemSlot {
   position: absolute;
-  left: 37%;
-  top: 80.86%;
-  width: 22.22%;
-}
-
-.gem {
-  display: block;
-  width: 100%;
+  left: 30%;
+  top: 64%;
+  width: 16%;
+  height: 15%;
 }
 
 .sparkle {
@@ -141,9 +137,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gem {
-    animation: gem-float 3.6s ease-in-out infinite;
-  }
   .sparkle {
     animation: twinkle 3.6s ease-in-out infinite;
   }
@@ -152,18 +145,6 @@
   }
   .sparkleC {
     animation-delay: 2.4s;
-  }
-}
-
-@keyframes gem-float {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: -3deg;
-  }
-  50% {
-    translate: 0 9px;
-    rotate: 3deg;
   }
 }
 

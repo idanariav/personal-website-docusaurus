@@ -87,14 +87,13 @@ function DistillBand() {
       <div className={styles.distillInner} {...reveal()}>
         <div className={styles.distillArt}>
           <img
-            src={useBaseUrl('/general/distill-funnel.webp')}
-            alt="A funnel full of rough ideas, with a single blue diamond falling out of the bottom"
+            src={useBaseUrl('/general/ideation-system.webp')}
+            alt="A pencil, struck like a chisel, chips away at a dark rock of ideas to reveal a blue gem inside"
             className={styles.funnel}
             loading="lazy"
           />
-          {/* The diamond is its own layer so it can float under the spout and catch the light */}
+          {/* Twinkles over the gem the pencil has just uncovered */}
           <span className={styles.gemSlot} aria-hidden="true">
-            <img src={useBaseUrl('/general/gem.png')} alt="" className={styles.gem} />
             <span className={`${styles.sparkle} ${styles.sparkleA}`} />
             <span className={`${styles.sparkle} ${styles.sparkleB}`} />
             <span className={`${styles.sparkle} ${styles.sparkleC}`} />

@@ -121,7 +121,7 @@ export default function About() {
           <img src="/art/avatar-waving.svg" alt="" className={styles.waver} />
           <LabelHeading tilt={1} className={styles.connectTitle}>Let&apos;s connect</LabelHeading>
           <p className={styles.connectBody}>
-            Exploring opportunities, setting up a knowledge system, or just want to talk about ideas — I&apos;d love to hear from you.
+            Looking for visuals, exploring a collaboration, or just want to talk about ideas — I&apos;d love to hear from you.
           </p>
           <div className={styles.ctaRow}>
             <PillButton variant="primary" to="/contactPage">Get in touch</PillButton>
