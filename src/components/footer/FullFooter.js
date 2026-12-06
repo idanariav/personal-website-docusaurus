@@ -8,7 +8,7 @@ import styles from './FullFooter.module.css';
 /** `id` is the in-page subscribe anchor; pass null when the page has its own subscribe section. */
 export default function FullFooter({ id = 'subscribe' }) {
   const { footer } = useThemeConfig();
-  const gemSrc = useBaseUrl('/general/gem.png');
+  const logoSrc = useBaseUrl('/art/newsletter-logo.svg');
   if (!footer) return null;
 
   const [exploreGroup, elsewhereGroup] = footer.links;
@@ -21,7 +21,7 @@ export default function FullFooter({ id = 'subscribe' }) {
           <div className={styles.columns}>
             <div className={styles.about}>
               <div className={styles.wordmark}>
-                <img src={gemSrc} alt="" className={styles.gem} />
+                <img src={logoSrc} alt="" className={styles.logo} />
                 The Idea Sketchbook
               </div>
               <p className={styles.tagline}>One idea, one sketch, straight to your inbox.</p>

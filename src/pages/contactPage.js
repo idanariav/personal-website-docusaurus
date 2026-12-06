@@ -1,5 +1,6 @@
 import Layout from '@theme/Layout';
 import { useThemeConfig } from '@docusaurus/theme-common';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
 import Contact from '../components/contact/Contact';
 import styles from './contactPage.module.css';
@@ -19,7 +20,12 @@ export default function ContactPage() {
     <Layout title="Contact" description="Let's get in touch!">
       <PageHero
         band
-        eyebrow="don't be a stranger"
+        eyebrow={
+          <span className={styles.greeting}>
+            <img src={useBaseUrl('/art/avatar-waving.svg')} alt="" className={styles.avatar} />
+            <span>don&apos;t be a stranger</span>
+          </span>
+        }
         title="Say hi."
         subtitle="I read everything that lands in my inbox. Write me if you're:"
         columns="0.9fr 1.1fr"

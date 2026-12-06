@@ -83,19 +83,19 @@
   transform: translateX(0);
 }
 
-.gem {
-  width: 34px;
-  height: auto;
+.logo {
+  height: 46px;
+  width: auto;
   flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gem {
-    animation: gem-bob 4s ease-in-out infinite;
+  .logo {
+    animation: logo-bob 4s ease-in-out infinite;
   }
 }
 
-@keyframes gem-bob {
+@keyframes logo-bob {
   0%,
   100% {
     translate: 0 0;

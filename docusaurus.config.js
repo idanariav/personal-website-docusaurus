@@ -52,7 +52,7 @@ const config = {
     { href: 'https://fonts.googleapis.com', rel: 'preconnect' },
     { href: 'https://fonts.gstatic.com', rel: 'preconnect', crossorigin: 'anonymous' },
     {
-      href: 'https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@500;600&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@500;600&family=Architects+Daughter&display=swap',
       rel: 'stylesheet',
     },
   ],
@@ -149,6 +149,11 @@ const config = {
       navbar: {
         hideOnScroll: false,
         title: 'Idan Ariav',
+        // The mirror + hand-lettered name echo the signature on every sketch
+        logo: {
+          alt: '',
+          src: 'art/mirror.svg',
+        },
         items: [
           {
             to: '/sketches',

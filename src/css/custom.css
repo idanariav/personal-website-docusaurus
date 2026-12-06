@@ -49,6 +49,8 @@
   --font-display: 'Shantell Sans', cursive;
   --font-body: 'Nunito Sans', sans-serif;
   --font-hand: 'Caveat', cursive;
+  /* The lettering in the sketches and their signature — used for the wordmark */
+  --font-sketch: 'Architects Daughter', cursive;
 
   --radius-card: 12px;
   --radius-pill: 999px;
@@ -137,8 +139,18 @@ strong {
   box-shadow: none;
 }
 .navbar__title {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-sketch);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+}
+.navbar__logo {
+  height: 34px;
+  margin-right: 6px;
+  transition: transform 0.45s var(--ease-spring);
+}
+.navbar__brand:hover .navbar__logo {
+  transform: rotate(-10deg) scale(1.08);
 }
 .navbar__link--muted {
   color: var(--text-faint) !important;

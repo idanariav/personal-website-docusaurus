@@ -16,6 +16,7 @@ export default function PageHero({
   visual,
   icon,
   band = false,
+  decor,
   children,
   className,
 }) {
@@ -51,7 +52,10 @@ export default function PageHero({
   // `band`: open the page on the sketch aqua, with an inked wave edge down into the page.
   return (
     <>
-      <div className={styles.band}>{header}</div>
+      <div className={styles.band}>
+        {decor}
+        {header}
+      </div>
       <Wave from="var(--aqua)" to="var(--paper)" />
     </>
   );

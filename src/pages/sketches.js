@@ -64,7 +64,7 @@ function ClosingSection() {
   return (
     <section id="subscribe" className={styles.closingSection}>
       <div className={styles.closingInner}>
-        <img src={useBaseUrl('/general/gem.png')} alt="" className={styles.closingGem} />
+        <img src={useBaseUrl('/art/newsletter-logo.svg')} alt="The Idea Sketchbook logo" className={styles.closingLogo} />
         <p className={styles.closingBlurb}>
           I&apos;m Idan — I like turning complicated ideas into simple visuals that spark new ways
           of thinking. If one of these made you pause or smile, there&apos;s more in{' '}
