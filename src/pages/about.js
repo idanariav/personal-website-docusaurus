@@ -15,16 +15,16 @@ const pillars = [
     linkLabel: 'See the sketchbook →',
     linkHref: '/sketches',
     external: false,
-    image: '/general/about_pen_sketch.png',
+    image: '/art/icon-pen.svg',
   },
   {
-    kicker: 'the code',
+    kicker: 'the inspiration',
     title: "The Idea Sketchbook",
     body: "Each sketch comes from somewhere — a newsletter exploring who we are, peaceful living, and creative life, translating timeless questions into practical insights.",
     linkLabel: 'Read the latest issue →',
     linkHref: '/blog',
     external: false,
-    image: '/general/about_code_sketch.png',
+    image: '/art/icon-book.svg',
   },
   {
     kicker: 'the system',
@@ -33,7 +33,7 @@ const pillars = [
     linkLabel: 'Explore the Knowledge Vault →',
     linkHref: '/docs/welcome',
     external: false,
-    image: '/general/about_system_sketch.png',
+    image: '/art/icon-chisel.svg',
   },
 ];
 
@@ -41,7 +41,7 @@ function PillarCard({ kicker, title, body, linkLabel, linkHref, external, rotate
   return (
     <div className={styles.pillarCard} style={{ transform: `rotate(${rotate}deg)` }}>
       <div className={styles.pillarImageWrap}>
-        <img src={image} alt={title} className={styles.pillarImage} />
+        <img src={image} alt="" className={styles.pillarImage} />
       </div>
       <div className="eyebrow">{kicker}</div>
       <h3 className={styles.pillarTitle}>{title}</h3>

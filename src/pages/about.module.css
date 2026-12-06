@@ -64,13 +64,26 @@
   border-radius: var(--radius-card);
   overflow: hidden;
   margin: -32px -28px 20px;
+  background: var(--sketch-bg);
+  display: flex;
+  justify-content: center;
+  padding: 26px 0;
 }
 
+/* Icon drawn in the motifs' style; it wiggles when the card is hovered */
 .pillarImage {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  width: 128px;
+  height: 128px;
   display: block;
+  filter: drop-shadow(4px 5px 0 rgba(34, 48, 58, 0.12));
+  transition: rotate 0.45s var(--ease-spring), scale 0.45s var(--ease-spring);
+}
+.pillarCard:hover .pillarImage {
+  rotate: -8deg;
+  scale: 1.08;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillarImage { transition: none; }
 }
 
 .pillarTitle {
