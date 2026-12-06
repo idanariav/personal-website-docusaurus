@@ -72,7 +72,7 @@ export default function About() {
     <Layout
       title="About Me"
       noFooter
-      description="Learn more about Idan Ariav — data analyst, knowledge management consultant, and author of The Idea Sketchbook."
+      description="Learn more about Idan Ariav — visual thinker and illustrator, and author of The Idea Sketchbook."
     >
       <PageHero
         band

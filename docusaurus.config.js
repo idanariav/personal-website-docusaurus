@@ -36,7 +36,7 @@ const config = {
           'https://www.linkedin.com/in/idan-ariav/',
           'https://www.instagram.com/idan_ariav/'
         ],
-        jobTitle: 'Data Analyst, Knowledge Management Consultant',        // Your role or profession
+        jobTitle: 'Visual Thinker and Illustrator',        // Your role or profession
       })
     },
   ],
