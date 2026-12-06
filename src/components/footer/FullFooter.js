@@ -5,8 +5,11 @@ import NewsletterForm from '../newsletter/NewsletterForm';
 import Wave from '../common/Wave';
 import styles from './FullFooter.module.css';
 
-/** `id` is the in-page subscribe anchor; pass null when the page has its own subscribe section. */
-export default function FullFooter({ id = 'subscribe' }) {
+/**
+ * `id` is the in-page subscribe anchor; pass null when the page has its own subscribe section.
+ * `waveFrom` is the colour of the section just above, so the footer's wave starts from it.
+ */
+export default function FullFooter({ id = 'subscribe', waveFrom = 'var(--paper)' }) {
   const { footer } = useThemeConfig();
   const logoSrc = useBaseUrl('/art/newsletter-logo.svg');
   if (!footer) return null;
@@ -15,7 +18,7 @@ export default function FullFooter({ id = 'subscribe' }) {
 
   return (
     <>
-      <Wave from="var(--paper)" to="var(--footer-bg)" />
+      <Wave from={waveFrom} to="var(--footer-bg)" />
       <footer id={id ?? undefined} className={styles.footer}>
         <div className={styles.inner}>
           <div className={styles.columns}>
