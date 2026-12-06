@@ -136,17 +136,17 @@
   }
 }
 
-/* Before the strike the chips lie over the gem like rubble (start = offset from where they're drawn).
+/* Before the strike the chips sit on the rim of the opening, half over the gem (start = offset from where they're drawn).
    The strike knocks them off in a straight line out through their drawn spots, exposing the gem;
    then they settle back over it for the next round. */
 @keyframes chip-a {
   0%,
   44% {
     opacity: 1;
-    translate: -120px 335px;
+    translate: -99px 289px;
   }
   44.5% {
-    translate: -120px 335px;
+    translate: -99px 289px;
     animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
   }
   60% {
@@ -154,27 +154,27 @@
   }
   76% {
     opacity: 0;
-    translate: 57px -160px;
+    translate: 55px -161px;
   }
   76.1%,
   84% {
     opacity: 0;
-    translate: -120px 335px;
+    translate: -99px 289px;
   }
   96%,
   100% {
     opacity: 1;
-    translate: -120px 335px;
+    translate: -99px 289px;
   }
 }
 @keyframes chip-b {
   0%,
   44% {
     opacity: 1;
-    translate: -265px 170px;
+    translate: -210px 120px;
   }
   44.5% {
-    translate: -265px 170px;
+    translate: -210px 120px;
     animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
   }
   60% {
@@ -182,27 +182,27 @@
   }
   76% {
     opacity: 0;
-    translate: 143px -92px;
+    translate: 148px -84px;
   }
   76.1%,
   84% {
     opacity: 0;
-    translate: -265px 170px;
+    translate: -210px 120px;
   }
   96%,
   100% {
     opacity: 1;
-    translate: -265px 170px;
+    translate: -210px 120px;
   }
 }
 @keyframes chip-c {
   0%,
   44% {
     opacity: 1;
-    translate: -295px 60px;
+    translate: -283px 68px;
   }
   44.5% {
-    translate: -295px 60px;
+    translate: -283px 68px;
     animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
   }
   60% {
@@ -210,17 +210,17 @@
   }
   76% {
     opacity: 0;
-    translate: 167px -34px;
+    translate: 165px -40px;
   }
   76.1%,
   84% {
     opacity: 0;
-    translate: -295px 60px;
+    translate: -283px 68px;
   }
   96%,
   100% {
     opacity: 1;
-    translate: -295px 60px;
+    translate: -283px 68px;
   }
 }
 
