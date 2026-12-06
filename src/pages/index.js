@@ -3,7 +3,6 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
-import Doodles from '../components/common/Doodles';
 import SketchFan from '../components/common/SketchFan';
 import SketchStrip from '../components/common/SketchStrip';
 import SketchLightbox from '../components/common/SketchLightbox';
@@ -22,16 +21,10 @@ const bySketchTitle = (title) => sketchData.find((s) => s.title === title);
 const HERO_FAN = ['A Rich Mind', 'Naming Gives Power', 'Sunk Cost'].map(bySketchTitle);
 const STRIP_COUNT = 12;
 
-// Motifs from the sketches, floating in the free space around the hero (positions are % of the band)
-const HERO_DOODLES = [
-  { src: '/art/newsletter-logo.svg', bottom: '9%', right: '9%', size: 70, rotate: -8, duration: 7.5, delay: -3.5 },
-];
-
 function HomepageHero() {
   return (
     <PageHero
       band
-      decor={<Doodles items={HERO_DOODLES} />}
       className={styles.hero}
       eyebrow={
         <span className={styles.greeting}>

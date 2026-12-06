@@ -4,18 +4,12 @@ import { PageMetadata, HtmlClassNameProvider, ThemeClassNames } from '@docusauru
 import SearchMetadata from '@theme/SearchMetadata';
 import BlogListPageStructuredData from '@theme/BlogListPage/StructuredData';
 import PageHero from '../../components/common/PageHero';
-import Doodles from '../../components/common/Doodles';
 import { reveal } from '../../components/common/reveal';
 import PillButton from '../../components/common/PillButton';
 import FullFooter from '../../components/footer/FullFooter';
 import FeaturedIssue from '../../components/blog/FeaturedIssue';
 import IssueRowList from '../../components/blog/IssueRowList';
 import styles from '../../components/blog/Blog.module.css';
-
-// Motifs floating either side of the centred hero (positions are % of the band)
-const HERO_DOODLES = [
-  { src: '/art/avatar-waving.svg', bottom: '14%', right: '13%', size: 104, rotate: 4, duration: 7.5, delay: -3.5 },
-];
 
 export default function BlogListPage(props) {
   const { items, metadata } = props;
@@ -35,7 +29,6 @@ export default function BlogListPage(props) {
           band
           align="center"
           maxWidth={760}
-          decor={<Doodles items={HERO_DOODLES} />}
           icon={<img src={useBaseUrl('/art/newsletter-logo.svg')} alt="The Idea Sketchbook logo" className={styles.heroLogo} />}
           eyebrow="the newsletter archive"
           title="The Idea Sketchbook"
