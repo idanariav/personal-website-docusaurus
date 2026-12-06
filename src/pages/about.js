@@ -4,18 +4,10 @@ import { Container } from '@mui/material';
 import PageHero from '../components/common/PageHero';
 import PillButton from '../components/common/PillButton';
 import Wave from '../components/common/Wave';
-import Doodles from '../components/common/Doodles';
 import LabelHeading from '../components/common/LabelHeading';
 import FullFooter from '../components/footer/FullFooter';
 import { reveal } from '../components/common/reveal';
 import styles from './about.module.css';
-
-// Motifs floating in the free space around the hero (positions are % of the band)
-const HERO_DOODLES = [
-  { src: '/art/lightbulb.svg', top: '14%', right: '9%', size: 60, rotate: 12, duration: 6.5 },
-  { src: '/art/pencil.svg', bottom: '12%', right: '4%', size: 84, rotate: -62, duration: 8, delay: -2 },
-  { src: '/art/diamond.svg', top: '20%', right: '30%', size: 38, rotate: -10, duration: 5.5, delay: -1 },
-];
 
 // The coloured page under each card, matching the services cards on the homepage
 const PAGE_COLORS = ['var(--aqua-400)', 'var(--sun)', 'var(--accent-bright)'];
@@ -84,7 +76,6 @@ export default function About() {
     >
       <PageHero
         band
-        decor={<Doodles items={HERO_DOODLES} />}
         eyebrow="nice to meet you"
         title="I'm Idan."
         subtitle="A curious thinker with a passion for bringing clarity to how we live, think, and act."

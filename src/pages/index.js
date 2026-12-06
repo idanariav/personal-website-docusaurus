@@ -24,9 +24,6 @@ const STRIP_COUNT = 12;
 
 // Motifs from the sketches, floating in the free space around the hero (positions are % of the band)
 const HERO_DOODLES = [
-  { src: '/art/lightbulb.svg', top: '9%', left: '45.5%', size: 62, rotate: -12, duration: 6.5 },
-  { src: '/art/pencil.svg', bottom: '13%', left: '47%', size: 92, rotate: 28, duration: 8, delay: -2 },
-  { src: '/art/diamond.svg', top: '12%', right: '3.5%', size: 40, rotate: 10, duration: 5.5, delay: -1 },
   { src: '/art/newsletter-logo.svg', bottom: '9%', right: '9%', size: 70, rotate: -8, duration: 7.5, delay: -3.5 },
 ];
 

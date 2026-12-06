@@ -14,9 +14,6 @@ import styles from '../../components/blog/Blog.module.css';
 
 // Motifs floating either side of the centred hero (positions are % of the band)
 const HERO_DOODLES = [
-  { src: '/art/lightbulb.svg', top: '16%', left: '14%', size: 64, rotate: -12, duration: 6.5 },
-  { src: '/art/pencil.svg', bottom: '18%', left: '17%', size: 96, rotate: 30, duration: 8, delay: -2 },
-  { src: '/art/diamond.svg', top: '22%', right: '15%', size: 42, rotate: 10, duration: 5.5, delay: -1 },
   { src: '/art/avatar-waving.svg', bottom: '14%', right: '13%', size: 104, rotate: 4, duration: 7.5, delay: -3.5 },
 ];
 
