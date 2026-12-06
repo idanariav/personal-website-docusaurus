@@ -1,4 +1,4 @@
-/* One 4s loop: wind-up (0–38%), strike at 44%, chips fly and the gem shines, then everything resets.
+/* One 4s loop: wind-up (0–38%), strike at 44%, chips burst out and the gem shines, then everything resets.
    With motion reduced, nothing animates and the drawing shows exactly as drawn. */
 .sketch {
   --cycle: 4s;
@@ -29,7 +29,7 @@
     animation: buzz var(--cycle) infinite;
   }
   .sketch :global(.chip) {
-    animation: var(--cycle) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    animation: var(--cycle) infinite;
   }
   .sketch :global(.chip-a) {
     animation-name: chip-a;
@@ -133,71 +133,90 @@
   }
 }
 
-/* Chips rest where they're drawn, fly further on the strike, then fade back in for the next one */
+/* Chips burst out of the crack on the strike: they start just by the pencil tip, pass through where
+   they're drawn, and keep flying outward as they fade. Start = offset to the impact point. */
 @keyframes chip-a {
   0%,
   44% {
-    opacity: 1;
-    translate: 0 0;
-  }
-  56% {
-    opacity: 1;
-  }
-  72% {
     opacity: 0;
-    translate: -36px -190px;
+    translate: -14px 212px;
   }
-  72.1%,
-  84% {
-    opacity: 0;
+  45% {
+    opacity: 1;
+    translate: -14px 212px;
+    animation-timing-function: linear;
+  }
+  52% {
     translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
+  62% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0;
+    translate: 12px -180px;
+  }
+  76.1%,
   100% {
-    opacity: 1;
+    opacity: 0;
+    translate: -14px 212px;
   }
 }
 @keyframes chip-b {
   0%,
   44% {
-    opacity: 1;
-    translate: 0 0;
-  }
-  56% {
-    opacity: 1;
-  }
-  72% {
     opacity: 0;
-    translate: 230px -70px;
+    translate: -171px 31px;
   }
-  72.1%,
-  84% {
-    opacity: 0;
+  45% {
+    opacity: 1;
+    translate: -171px 31px;
+    animation-timing-function: linear;
+  }
+  52% {
     translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
+  62% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0;
+    translate: 177px -33px;
+  }
+  76.1%,
   100% {
-    opacity: 1;
+    opacity: 0;
+    translate: -171px 31px;
   }
 }
 @keyframes chip-c {
   0%,
   44% {
-    opacity: 1;
-    translate: 0 0;
-  }
-  56% {
-    opacity: 1;
-  }
-  72% {
     opacity: 0;
-    translate: 210px 130px;
+    translate: -121px -76px;
   }
-  72.1%,
-  84% {
-    opacity: 0;
+  45% {
+    opacity: 1;
+    translate: -121px -76px;
+    animation-timing-function: linear;
+  }
+  52% {
     translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
+  62% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0;
+    translate: 152px 96px;
+  }
+  76.1%,
   100% {
-    opacity: 1;
+    opacity: 0;
+    translate: -121px -76px;
   }
 }
 

@@ -16,7 +16,12 @@ const config = {
   },
   title: 'Idan Ariav',
   tagline: 'Big ideas, drawn simply.',
-  favicon: 'general/favicon.ico',
+  // The diamond motif: .ico for older browsers, SVG for sharp tabs, a tiled PNG for phone home screens
+  favicon: 'favicon.ico',
+  headTags: [
+    { tagName: 'link', attributes: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' } },
+    { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+  ],
 
   // Set the production url of your site here
   url: 'https://idanariav.com',

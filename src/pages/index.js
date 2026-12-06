@@ -92,8 +92,8 @@ function DistillBand() {
           <div className="eyebrow">how every issue is made</div>
           <LabelHeading tilt={1}>The Idea Sketchbook</LabelHeading>
           <p className={styles.distillBody}>
-            Lots of rough ideas go in. I read, wrestle with them, and keep squeezing until one
-            clear thought is left — then I draw it.
+            Every idea starts as a rough lump. I read, wrestle with it, and keep chipping away
+            until the one clear thought inside shows through — then I draw it.
           </p>
           <p className={styles.distillBody}>
             <strong>One idea, one sketch, straight to your inbox.</strong>
