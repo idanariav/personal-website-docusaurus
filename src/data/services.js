@@ -3,6 +3,7 @@
  * `slug` is also the value of the contact form's "What's this about?" dropdown,
  * so /contactPage?topic=<slug> opens the form with that service already selected.
  * `samples` are existing sketches that show the kind of work (one image, or three for a series).
+ * `art` (optional) is dedicated service art; the card shows it instead of the samples.
  */
 export const services = [
   {
@@ -13,6 +14,8 @@ export const services = [
     goodFor: ['Social posts', 'Articles', 'Newsletters'],
     samples: ['/sketches/naming-a-phenomenon-gives-us-power-over-it-sketch.webp'],
     sampleAlt: 'Naming gives power — a scary unknown shape next to a creature caught in a ball',
+    art: '/art/service-idea-visuals.webp',
+    artAlt: 'Your ideas… visualized — a jumbled pile of building blocks, then the same blocks stacked into a tower',
   },
   {
     slug: 'presentation-visuals',

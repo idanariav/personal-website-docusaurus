@@ -14,14 +14,15 @@ const PAGE_COLORS = ['var(--aqua-400)', 'var(--sun)', 'var(--accent-bright)', 'v
  */
 export default function ServiceCard({ service, compact = false, tilt = 0, index = 0 }) {
   const { withBaseUrl } = useBaseUrlUtils();
-  const { slug, title, short, body, goodFor, samples, sampleAlt } = service;
+  const { slug, title, short, body, goodFor, samples, sampleAlt, art: serviceArt, artAlt } = service;
 
-  const art =
-    samples.length > 1 ? (
-      <SketchFan items={samples.map((image) => ({ image, title: sampleAlt }))} className={styles.fan} />
-    ) : (
-      <img src={withBaseUrl(samples[0])} alt={sampleAlt} className={styles.sample} loading="lazy" />
-    );
+  const art = serviceArt ? (
+    <img src={withBaseUrl(serviceArt)} alt={artAlt} className={styles.sample} loading="lazy" />
+  ) : samples.length > 1 ? (
+    <SketchFan items={samples.map((image) => ({ image, title: sampleAlt }))} className={styles.fan} />
+  ) : (
+    <img src={withBaseUrl(samples[0])} alt={sampleAlt} className={styles.sample} loading="lazy" />
+  );
 
   return (
     <div

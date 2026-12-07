@@ -1,4 +1,5 @@
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
 import PillButton from '../components/common/PillButton';
 import SketchFan from '../components/common/SketchFan';
@@ -12,13 +13,14 @@ import styles from './work-with-me.module.css';
 const HERO_FAN = [services[2], services[0], services[1]].map((s) => ({ image: s.samples[0], title: s.sampleAlt }));
 
 const STEPS = [
-  { label: 'Share', body: 'Tell me about your idea, who it is for, and where the visuals will live.' },
-  { label: 'Sketch', body: 'I turn the core of it into rough visual concepts for you to react to.' },
-  { label: 'Refine', body: 'We pick a direction together and polish it until it feels right.' },
-  { label: 'Deliver', body: 'You get the final, high-resolution files, ready to use.' },
+  { label: 'Share', icon: '/art/step-share.svg', body: 'Tell me about your idea, who it is for, and where the visuals will live.' },
+  { label: 'Sketch', icon: '/art/step-sketch.svg', body: 'I turn the core of it into rough visual concepts for you to react to.' },
+  { label: 'Refine', icon: '/art/step-refine.svg', body: 'We pick a direction together and polish it until it feels right.' },
+  { label: 'Deliver', icon: '/art/step-deliver.svg', body: 'You get the final, high-resolution files, ready to use.' },
 ];
 
 export default function WorkWithMe() {
+  const baseUrl = useBaseUrl('/');
   return (
     <Layout
       title="Work with me"
@@ -55,6 +57,7 @@ export default function WorkWithMe() {
           {STEPS.map((step, idx) => (
             <li key={step.label} className={styles.step} {...reveal(idx * 120)}>
               <span className={styles.stepNumber} aria-hidden="true">{idx + 1}</span>
+              <img src={baseUrl + step.icon.slice(1)} alt="" className={styles.stepIcon} />
               <h3 className={styles.stepLabel}>{step.label}</h3>
               <p className={styles.stepBody}>{step.body}</p>
             </li>
