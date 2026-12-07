@@ -16,6 +16,7 @@ export default function ServiceCard({ service, compact = false, tilt = 0, index 
   const { withBaseUrl } = useBaseUrlUtils();
   const { slug, title, short, body, goodFor, samples, sampleAlt, art: serviceArt, artAlt } = service;
 
+  const isFan = !serviceArt && samples.length > 1;
   const art = serviceArt ? (
     <img src={withBaseUrl(serviceArt)} alt={artAlt} className={styles.sample} loading="lazy" />
   ) : samples.length > 1 ? (
@@ -34,7 +35,7 @@ export default function ServiceCard({ service, compact = false, tilt = 0, index 
       }}
     >
       <article className={styles.card}>
-        <div className={styles.art}>{art}</div>
+        <div className={clsx(styles.art, !isFan && styles.artBleed)}>{art}</div>
         <div className={styles.text}>
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.body}>{compact ? short : body}</p>
