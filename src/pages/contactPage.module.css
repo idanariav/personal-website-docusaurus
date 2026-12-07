@@ -33,6 +33,14 @@
   }
 }
 
+/* Same size as PageHero's subtitle, but in full ink: the muted grey read as faded on the aqua band */
+.intro {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+
 .reasons {
   list-style: none;
   margin: 0 0 36px;
@@ -45,14 +53,19 @@
 .reasons li {
   display: flex;
   gap: 14px;
-  align-items: baseline;
+  align-items: flex-start;
   font-size: 17px;
   line-height: 1.5;
   color: var(--ink);
 }
 
-.reasons li .eyebrow {
+/* A box one text-line tall, so the arrow centres on the first line (even when the item wraps) */
+.arrow {
   font-size: 24px;
+  height: calc(17px * 1.5);
+  line-height: calc(17px * 1.5);
+  display: flex;
+  align-items: center;
 }
 
 .socials {
@@ -64,6 +77,15 @@
 }
 
 .socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--accent);
   text-decoration: none;
+}
+
+.socialIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
 }
