@@ -25,6 +25,8 @@ export const services = [
     goodFor: ['Keynotes', 'Workshops', 'Pitch decks'],
     samples: ['/sketches/insight-collection-sketch.webp'],
     sampleAlt: 'Capture — a magnet pulling in a book, a page of notes, and a microphone',
+    art: '/art/service-presentation-visuals.webp',
+    artAlt: 'A speaker presenting a shining diamond on a projector screen to a seated audience',
   },
   {
     slug: 'book-illustrations',
