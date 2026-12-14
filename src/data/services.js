@@ -36,17 +36,18 @@ export const services = [
     sampleAlt: 'Without grit, with grit — two figures digging, only one reaching the diamond',
   },
   {
-    slug: 'book-summaries',
-    title: 'Visual book summaries',
-    short: "A short series of sketches capturing your book's key ideas.",
-    body: "Your book's big ideas, distilled into a handful of sketches — ready to share at launch, gift to readers, or feature in your newsletter.",
-    goodFor: ['Launch posts', 'Reader gifts', 'Newsletter features'],
+    slug: 'custom-work',
+    title: 'Custom work',
+    short: 'Flyers, posters, CVs, ads — the odd requests welcome.',
+    body: "Have a different direction in mind? A flyer, a poster, a CV that stands out — tell me about it and we'll see how drawing can help.",
+    goodFor: ['Flyers', 'Posters', 'CVs', 'Ads'],
+    // Placeholder art: a mix of sketches until this service gets its own drawing
     samples: [
-      '/sketches/mattering-book-1-sketch.webp',
-      '/sketches/mattering-book-2-sketch.webp',
-      '/sketches/mattering-book-3-sketch.webp',
+      '/sketches/momentum-is-movement-that-builds-self-reinforcing-forward-action-sketch.webp',
+      '/sketches/people-are-the-most-valuable-organizational-resource-sketch.webp',
+      '/sketches/always-be-a-kid-sketch.webp',
     ],
-    sampleAlt: 'Three sketches from a visual summary of the book Mattering',
+    sampleAlt: 'A mix of three hand-drawn sketches',
   },
 ];
 

@@ -3,11 +3,11 @@ import sketch from './sketch';
 import styles from './styles.module.css';
 
 /**
- * The "Ideation system" drawing, inline so its parts can move: the hammer strikes the pencil,
- * the chips fly off the rock of ideas, and the uncovered gem catches the light.
+ * The "Distilling" drawing, inline so its parts can move: the hammer drives the chisel until the
+ * rock of an idea cracks, and the rock under the arrow splits open into an amethyst geode.
  * Inline (not an <img>) so the labels use the site's Architects Daughter font.
  */
-export default function IdeationSketch({ className, label }) {
+export default function GeodeSketch({ className, label }) {
   return (
     <div
       className={clsx(styles.sketch, className)}

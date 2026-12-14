@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import PageHero from '../components/common/PageHero';
 import SketchFan from '../components/common/SketchFan';
-import IdeationSketch from '../components/common/IdeationSketch';
+import GeodeSketch from '../components/common/GeodeSketch';
 import SketchStrip from '../components/common/SketchStrip';
 import SketchLightbox from '../components/common/SketchLightbox';
 import LabelHeading from '../components/common/LabelHeading';
@@ -77,16 +77,10 @@ function DistillBand() {
     <section id="subscribe" className={styles.distillBand}>
       <div className={styles.distillInner} {...reveal()}>
         <div className={styles.distillArt}>
-          <IdeationSketch
-            className={styles.funnel}
-            label="A pencil, struck by a hammer like a chisel, chips away at a dark rock of ideas to reveal a blue gem inside"
+          <GeodeSketch
+            className={styles.geode}
+            label="Drawing, a small caped figure with a hammer and chisel, cracks open the rock of an idea to reveal the amethyst geode inside"
           />
-          {/* Twinkles over the gem the pencil has just uncovered */}
-          <span className={styles.gemSlot} aria-hidden="true">
-            <span className={`${styles.sparkle} ${styles.sparkleA}`} />
-            <span className={`${styles.sparkle} ${styles.sparkleB}`} />
-            <span className={`${styles.sparkle} ${styles.sparkleC}`} />
-          </span>
         </div>
         <div className={styles.distillText}>
           <div className="eyebrow">how every issue is made</div>

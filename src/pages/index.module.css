@@ -73,7 +73,7 @@
   font-size: 17px;
 }
 
-/* Distill — the newsletter, told with the funnel sketch. Same aqua as the drawing, so it needs no frame. */
+/* Distill — the newsletter, told with the geode sketch. Same aqua as the drawing, so it needs no frame. */
 .distillBand {
   background: var(--sketch-bg);
   padding: 40px 56px 56px;
@@ -89,80 +89,13 @@
 }
 
 .distillArt {
-  position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 350px;
   justify-self: center;
 }
 
-.funnel {
-  display: block;
+.geode {
   width: 100%;
-}
-
-/* Matches the gem's place in the drawing, so the twinkles land around it */
-.gemSlot {
-  position: absolute;
-  left: 30%;
-  top: 64%;
-  width: 16%;
-  height: 15%;
-}
-
-.sparkle {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z' fill='%23F6D44A' stroke='%2322303A' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center / contain;
-  opacity: 0;
-}
-
-.sparkleA {
-  top: -6%;
-  right: -18%;
-}
-
-.sparkleB {
-  top: 38%;
-  left: -26%;
-  width: 13px;
-  height: 13px;
-}
-
-.sparkleC {
-  bottom: 4%;
-  right: -10%;
-  width: 11px;
-  height: 11px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Same 4s cycle as the drawing, so the twinkles flash just after the hammer strikes */
-  .sparkle {
-    animation: twinkle 4s ease-in-out infinite;
-    animation-delay: -0.8s;
-  }
-  .sparkleB {
-    animation-delay: -0.4s;
-  }
-  .sparkleC {
-    animation-delay: 0s;
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  60%,
-  100% {
-    opacity: 0;
-    scale: 0.3;
-    rotate: 0deg;
-  }
-  75% {
-    opacity: 1;
-    scale: 1;
-    rotate: 45deg;
-  }
 }
 
 .distillText .eyebrow {
@@ -233,7 +166,7 @@
     text-align: center;
   }
   .distillArt {
-    max-width: 240px;
+    max-width: 260px;
   }
   .distillBody {
     margin-left: auto;
