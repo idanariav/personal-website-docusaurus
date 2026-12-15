@@ -41,14 +41,14 @@
   padding: 8px 8px 4px;
   box-shadow: var(--shadow-sticker-sm);
   transform: rotate(var(--tilt));
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.3s ease;
   cursor: zoom-in;
   font: inherit;
 }
 
 .card:hover,
 .card:focus-visible {
-  transform: rotate(0deg) translateY(-6px);
+  transform: rotate(calc(var(--tilt) * -1.5)) translateY(-10px) scale(1.03);
   box-shadow: var(--shadow-sticker-lg);
 }
 

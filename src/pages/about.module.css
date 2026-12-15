@@ -12,6 +12,11 @@
   box-shadow: var(--shadow-sticker-lg);
   transform: rotate(-1.5deg);
   display: block;
+  transition: rotate 0.45s var(--ease-spring), scale 0.45s var(--ease-spring);
+}
+.photo:hover {
+  rotate: 4deg;
+  scale: 1.04;
 }
 
 .photoCaption {
@@ -30,6 +35,11 @@
   box-sizing: border-box;
 }
 
+.pillarsHeader {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
 .pillarsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -37,7 +47,32 @@
   align-items: stretch;
 }
 
+.pillarsGrid > div {
+  display: flex;
+}
+
+/* Each card sits on a coloured page; the card lifts and tilts off it on hover */
+.stack {
+  position: relative;
+  width: 100%;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+}
+.stack::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0 0;
+  background: var(--page);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-card);
+  transform: rotate(var(--tilt, 0deg));
+}
+
 .pillarCard {
+  position: relative;
+  height: 100%;
+  transform: rotate(var(--card-tilt, 0deg));
+  transition: transform 0.45s var(--ease-spring);
   background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: var(--radius-card);
@@ -62,11 +97,21 @@
   margin: -32px -28px 20px;
 }
 
+.stack:hover .pillarCard,
+.stack:focus-within .pillarCard {
+  transform: rotate(var(--hover-tilt)) translateY(-10px);
+}
+
 .pillarImage {
+  transition: scale 0.6s var(--ease-spring);
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
+}
+
+.stack:hover .pillarImage {
+  scale: 1.05;
 }
 
 .pillarTitle {
@@ -99,10 +144,35 @@
 }
 
 .connectTitle {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 700;
-  margin: 0 0 16px;
+  margin-bottom: 22px;
+}
+
+/* The waving avatar from the Contact page says hello here too */
+.waver {
+  display: block;
+  height: 120px;
+  margin: 0 auto 12px;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waver {
+    animation: about-wave 3.2s ease-in-out infinite;
+  }
+}
+@keyframes about-wave {
+  0%,
+  40%,
+  100% {
+    rotate: 0deg;
+  }
+  8%,
+  24% {
+    rotate: -7deg;
+  }
+  16%,
+  32% {
+    rotate: 5deg;
+  }
 }
 
 .connectBody {

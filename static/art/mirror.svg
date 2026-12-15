@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="414.54 216.92 87.52 165.8">
+ 
+ <defs>
+  <filter id="svg_1144503608_7_blur2">
+   <feGaussianBlur in="SourceGraphic" stdDeviation="1"></feGaussianBlur>
+  </filter>
+ </defs>
+ <g class="layer" id="svg_3702664816_1"><g data-name="Mirror" id="g_3702664816_3"><ellipse cx="458.05" cy="289.49" fill="#abd5ff" id="svg_1144503608_4" paint-order="stroke" rx="21.66" ry="46.58" stroke-width="11" data-name="Glass"></ellipse>
+   <line fill="none" filter="url(#svg_1144503608_7_blur2)" id="svg_1144503608_5" paint-order="stroke" stroke="#deeeff" stroke-opacity="0.4" stroke-width="8" x1="441.98" x2="478.92" y1="255.42" y2="279.18" data-name="Reflection line"></line>
+   <rect fill="#ad792a" height="8.87" id="svg_1144503608_6" paint-order="stroke" rx="2" ry="2" stroke="#000000" stroke-width="11" transform="rotate(3.2894 456.912 366.16) matrix(0.437855 -0.0079525 0.010886 0.599373 204.816 -64.3357)" width="105.18" x="505.12" y="721.21" data-name="Base"></rect>
+   <rect fill="#ad792a" height="7.48" id="svg_1144503608_7" paint-order="stroke" rx="2" ry="2" stroke="#000000" stroke-width="11" transform="rotate(3.29335 456.983 358.751) matrix(0.437855 -0.0079525 0.010886 0.599373 204.816 -64.3357)" width="88.7" x="513.83" y="709.55" data-name="Stand"></rect>
+   <rect fill="#ad792a" height="4.1" id="svg_1144503608_8" paint-order="stroke" rx="2" ry="2" stroke="#000000" stroke-width="5" transform="rotate(1.82328 456.48 350.667)" width="29.59" x="441.68" y="348.62" data-name="Stand top"></rect>
+   <ellipse cx="1121.11" cy="1195.46" fill="none" id="svg_1144503608_10" paint-order="stroke" rx="59.26" ry="81.48" stroke="#171717" stroke-width="15" transform="matrix(0.437537 0.0184851 -0.025304 0.598937 230.769 -78.6149) matrix(1 0 0 1 -124.681 143.049) matrix(0.99542 0 0 0.940088 416.039 -70.0722) translate(-1.5748 0) matrix(1 0 0 1 -274.004 220.44) matrix(0.959978 0 0 1.11425 -536.238 -994.544)" data-name="Frame inner edge"></ellipse>
+    <ellipse cx="943.92" cy="851.55" fill="none" id="svg_1144503608_11" paint-order="stroke" rx="59.26" ry="81.48" stroke="#171717" stroke-width="15" transform="matrix(0.437537 0.0184851 -0.025304 0.598937 230.769 -78.6149) matrix(1 0 0 1 -124.681 143.049) matrix(0.99542 0 0 0.940088 416.039 -70.0722) translate(-1.5748 0) matrix(1 0 0 1 -274.004 220.44) matrix(1.09657 0 0 1.27279 -495.071 -746.343)" data-name="Frame outer edge"></ellipse>
+    <ellipse cx="808.22" cy="482.15" fill="none" id="svg_1144503608_12" paint-order="stroke" rx="59.26" ry="81.48" stroke="#c98b2e" stroke-width="15" transform="matrix(0.437537 0.0184851 -0.025304 0.598937 230.769 -78.6149) matrix(1 0 0 1 -124.681 143.049) matrix(0.99542 0 0 0.940088 416.039 -70.0722) translate(-1.5748 0) matrix(1 0 0 1 -274.004 220.44) matrix(1.02883 0 0 1.19417 -291.531 -238.267)" data-name="Frame"></ellipse>
+   </g></g><g class="layer" id="svg_3702664816_2"><g data-name="Details" id="g_3702664816_13"><rect fill="#ffffff" fill-opacity="0.59" height="11.19" id="rect_894198587_13" paint-order="stroke" rx="10" ry="10" stroke-width="11" transform="rotate(-39.2103 446.054 242.054) matrix(0.437537 0.0184851 -0.025304 0.598937 230.769 -78.6149) matrix(1 0 0 1 -124.681 143.049)" width="35" x="629.25" y="370.64" data-name="Glare"></rect>
+   <ellipse cx="458.05" cy="289.49" fill="#abd5ff" fill-opacity="0.15" id="svg_1144503608_14" paint-order="stroke" rx="21.66" ry="46.58" stroke-width="11" data-name="Glass tint"></ellipse>
+   <path d="m441.8,341.73c3.44,7.53 1.43,3.91 7.67,6.46c6.25,2.55 13.74,0.15 19.82,-3.5c5.07,-3.04 9.5,-8.15 12.56,-14.49c3.06,-6.34 4.73,-13.88 4.74,-21.38" fill="#404040" fill-opacity="0.2" id="svg_894198587_15" paint-order="stroke" stroke-width="11" data-name="Shadow"></path>
+  </g></g></svg>

@@ -5,24 +5,27 @@ import NewsletterForm from '../newsletter/NewsletterForm';
 import Wave from '../common/Wave';
 import styles from './FullFooter.module.css';
 
-/** `id` is the in-page subscribe anchor; pass null when the page has its own subscribe section. */
-export default function FullFooter({ id = 'subscribe' }) {
+/**
+ * `id` is the in-page subscribe anchor; pass null when the page has its own subscribe section.
+ * `waveFrom` is the colour of the section just above, so the footer's wave starts from it.
+ */
+export default function FullFooter({ id = 'subscribe', waveFrom = 'var(--paper)' }) {
   const { footer } = useThemeConfig();
-  const gemSrc = useBaseUrl('/general/gem.png');
+  const logoSrc = useBaseUrl('/art/newsletter-logo.svg');
   if (!footer) return null;
 
   const [exploreGroup, elsewhereGroup] = footer.links;
 
   return (
     <>
-      <Wave from="var(--paper)" to="var(--footer-bg)" />
+      <Wave from={waveFrom} to="var(--footer-bg)" />
       <footer id={id ?? undefined} className={styles.footer}>
         <div className={styles.inner}>
           <div className={styles.columns}>
             <div className={styles.about}>
               <div className={styles.wordmark}>
-                <img src={gemSrc} alt="" className={styles.gem} />
-                Philosopher&apos;s Code
+                <img src={logoSrc} alt="" className={styles.logo} />
+                The Idea Sketchbook
               </div>
               <p className={styles.tagline}>One idea, one sketch, straight to your inbox.</p>
               <NewsletterForm variant="footer" />

@@ -93,3 +93,80 @@
   text-align: center;
   box-sizing: border-box;
 }
+/* The logo in the archive hero bobs gently, like the footer's */
+@media (prefers-reduced-motion: no-preference) {
+  .heroLogo {
+    animation: hero-logo-bob 4.5s ease-in-out infinite;
+  }
+}
+@keyframes hero-logo-bob {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -4deg;
+  }
+  50% {
+    translate: 0 -6px;
+    rotate: 4deg;
+  }
+}
+
+/* "Coming soon" sign on the newsletter page, in place of the old issue archive */
+.soonSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 56px 24px 72px;
+}
+
+.soonSign {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sticker-md);
+  padding: 44px 36px 36px;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.soonPin {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  background: var(--sun);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.soonLabel {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.soonBody {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+}
+
+.soonForm {
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .soonSign {
+    padding: 40px 22px 28px;
+  }
+  .soonLabel {
+    font-size: 30px;
+  }
+}

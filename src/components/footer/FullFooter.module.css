@@ -42,28 +42,76 @@
 }
 
 .groupTitle {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 19px;
   font-weight: 700;
   color: var(--footer-heading);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 20 2, 35 9, 55 5 S 90 2, 118 5' fill='none' stroke='%23F6D44A' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom / 100% 8px;
 }
 
 .link {
+  position: relative;
+  align-self: flex-start;
   color: var(--footer-text);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease, transform 0.35s var(--ease-spring);
 }
 
-.link:hover {
+/* An arrow slides in from the left as the link steps aside to make room for it */
+.link::before {
+  content: '→';
+  position: absolute;
+  left: -22px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.35s var(--ease-spring);
+}
+
+.link:hover,
+.link:focus-visible {
   color: var(--footer-button);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  transform: translateX(22px);
 }
 
-.gem {
-  width: 34px;
-  height: auto;
+.link:hover::before,
+.link:focus-visible::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.logo {
+  height: 46px;
+  width: auto;
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    animation: logo-bob 4s ease-in-out infinite;
+  }
+}
+
+@keyframes logo-bob {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -4deg;
+  }
+  50% {
+    translate: 0 -4px;
+    rotate: 4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::before {
+    transition: none;
+  }
 }
 
 .bottomRow {

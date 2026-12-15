@@ -59,6 +59,10 @@
 
 .thumbSlot {
   transform: rotate(1deg);
+  transition: transform 0.5s var(--ease-spring);
+}
+.card:hover .thumbSlot {
+  transform: rotate(-2.5deg) scale(1.04);
 }
 
 @media screen and (max-width: 900px) {

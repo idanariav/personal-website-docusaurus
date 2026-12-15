@@ -4,17 +4,15 @@ import { PageMetadata, HtmlClassNameProvider, ThemeClassNames } from '@docusauru
 import SearchMetadata from '@theme/SearchMetadata';
 import BlogListPageStructuredData from '@theme/BlogListPage/StructuredData';
 import PageHero from '../../components/common/PageHero';
+import { reveal } from '../../components/common/reveal';
 import PillButton from '../../components/common/PillButton';
 import FullFooter from '../../components/footer/FullFooter';
-import FeaturedIssue from '../../components/blog/FeaturedIssue';
-import IssueRowList from '../../components/blog/IssueRowList';
+import LabelHeading from '../../components/common/LabelHeading';
+import NewsletterForm from '../../components/newsletter/NewsletterForm';
 import styles from '../../components/blog/Blog.module.css';
 
 export default function BlogListPage(props) {
-  const { items, metadata } = props;
-  const isFirstPage = metadata.page === 1;
-  const [featured, ...rest] = items;
-  const listItems = isFirstPage && featured ? rest : items;
+  const { metadata } = props;
 
   return (
     <HtmlClassNameProvider
@@ -28,18 +26,23 @@ export default function BlogListPage(props) {
           band
           align="center"
           maxWidth={760}
-          icon={<img src={useBaseUrl('/general/newsletter_logo.png')} alt="Philosopher's Code logo" />}
-          eyebrow="the newsletter archive"
-          title="Philosopher's Code"
-          subtitle="Short essays on who we are, peaceful living, and creative life — each with a sketch. Read a few, then get the next one in your inbox."
+          icon={<img src={useBaseUrl('/art/newsletter-logo.svg')} alt="The Idea Sketchbook logo" className={styles.heroLogo} />}
+          eyebrow="the newsletter"
+          title="The Idea Sketchbook"
+          subtitle="One idea, one sketch, straight to your inbox — on who we are, peaceful living, and creative life."
         />
-        {isFirstPage && featured && <FeaturedIssue item={featured} />}
-        <IssueRowList items={listItems} />
-        {metadata.nextPage && (
-          <div className={styles.paginationRow}>
-            <PillButton variant="secondary" to={metadata.nextPage}>Browse all issues</PillButton>
+        <section className={styles.soonSection} {...reveal()}>
+          <div className={styles.soonSign}>
+            <span className={styles.soonPin} aria-hidden="true" />
+            <LabelHeading tilt={-2} className={styles.soonLabel}>Coming soon</LabelHeading>
+            <p className={styles.soonBody}>
+              The Idea Sketchbook is getting a fresh start — new essays and sketches, in the style
+              I draw and write today. Leave your email and you&apos;ll get the first one.
+            </p>
+            <NewsletterForm variant="section" className={styles.soonForm} />
           </div>
-        )}
+          <PillButton variant="secondary" to="/sketches">Meanwhile, browse the sketches</PillButton>
+        </section>
         <FullFooter />
       </Layout>
     </HtmlClassNameProvider>

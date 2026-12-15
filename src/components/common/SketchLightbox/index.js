@@ -1,22 +1,48 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import styles from './styles.module.css';
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /**
- * Full-size view of one sketch, with prev/next navigation.
+ * Full-size view of one sketch, drawn as a spiral-bound sketchbook.
+ * Moving between sketches turns the page: "next" flips the current page up over the rings,
+ * "previous" brings the earlier page back down onto the stack.
  * Controlled: the parent owns `index` (null = closed) and passes `onNavigate(newIndex)` / `onClose()`.
  * `subscribeHref` points at the page's newsletter form (an in-page anchor).
  */
 export default function SketchLightbox({ items, index, onNavigate, onClose, subscribeHref = '#subscribe' }) {
+  const { withBaseUrl } = useBaseUrlUtils();
   const closeRef = useRef(null);
   const touchX = useRef(null);
+  const pendingDir = useRef(null);
+  const shownIndex = useRef(null);
+  const [turn, setTurn] = useState(null); // { fromIndex, dir, id } while a page is turning
   const isOpen = index !== null && index !== undefined;
   const item = isOpen ? items[index] : null;
-  const imageUrl = useBaseUrl(item?.image ?? '/');
   const count = items.length;
 
-  const go = (delta) => onNavigate((index + delta + count) % count);
+  const go = (delta) => {
+    pendingDir.current = delta > 0 ? 'next' : 'prev';
+    onNavigate((index + delta + count) % count);
+  };
+
+  // Start a page turn whenever the shown sketch changes while open.
+  useEffect(() => {
+    if (!isOpen) {
+      shownIndex.current = null;
+      setTurn(null);
+      return;
+    }
+    const from = shownIndex.current;
+    shownIndex.current = index;
+    const dir = pendingDir.current ?? 'next';
+    pendingDir.current = null;
+    if (from === null || from === index || prefersReducedMotion()) return;
+    setTurn({ fromIndex: from, dir, id: Date.now() });
+  }, [isOpen, index]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -51,6 +77,16 @@ export default function SketchLightbox({ items, index, onNavigate, onClose, subs
     if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
   };
 
+  // While turning "next", the old page lies on top and lifts away; while turning "prev",
+  // the old page stays underneath and the new one falls onto it.
+  const from = turn ? items[turn.fromIndex] : null;
+  const basePage = turn?.dir === 'prev' ? from : item;
+  const turningPage = turn ? (turn.dir === 'next' ? from : item) : null;
+
+  const page = (sketch) => (
+    <img src={withBaseUrl(sketch.image)} alt={sketch.title} className={styles.image} draggable="false" />
+  );
+
   return (
     <div
       className={styles.overlay}
@@ -69,8 +105,21 @@ export default function SketchLightbox({ items, index, onNavigate, onClose, subs
       </button>
 
       <figure className={styles.figure}>
-        <img src={imageUrl} alt={item.title} className={styles.image} />
-        <figcaption className={styles.caption}>
+        <div className={styles.book}>
+          <div className={styles.page}>{page(basePage)}</div>
+          {turningPage && (
+            <div
+              key={turn.id}
+              className={`${styles.page} ${styles.turning} ${turn.dir === 'next' ? styles.turnAway : styles.turnBack}`}
+              onAnimationEnd={(e) => e.target === e.currentTarget && setTurn(null)}
+              aria-hidden="true"
+            >
+              <div className={styles.front}>{page(turningPage)}</div>
+              <div className={styles.back} />
+            </div>
+          )}
+        </div>
+        <figcaption className={styles.caption} key={index}>
           <span className={styles.title}>{item.title}</span>
           {item.idea && <span className={styles.idea}>{item.idea}</span>}
           <span className={styles.actions}>

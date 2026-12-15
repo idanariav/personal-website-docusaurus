@@ -1,0 +1,230 @@
+/* One 8s loop: three hammer blows (12%, 22%, 32%) grow the crack, the arrow draws itself (36–44%),
+   an uncut rock lands, splits at 56% into the geode, which sparkles until everything resets.
+   With motion reduced, nothing animates and the drawing shows exactly as drawn. */
+.sketch {
+  --cycle: 8s;
+  line-height: 0;
+}
+.sketch :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch :global(:is(.hammer, .star, .half, .closed, .ground, .spark)) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sketch :global(.hammer) {
+    transform-origin: 13% 72%; /* where the hand grips the handle */
+    animation: hammer var(--cycle) infinite;
+  }
+  .sketch :global(:is(.chisel, .chisel-hand)) {
+    animation: chisel var(--cycle) infinite;
+  }
+  .sketch :global(.quake) {
+    animation: quake var(--cycle) infinite;
+  }
+  .sketch :global(.star) {
+    animation: star var(--cycle) infinite;
+  }
+  .sketch :global(:is(.crack, .stem, .tip, .seam)) {
+    stroke-dasharray: 1;
+    animation: var(--cycle) infinite;
+  }
+  .sketch :global(.crack) {
+    animation-name: crack;
+  }
+  .sketch :global(.stem) {
+    animation-name: stem;
+  }
+  .sketch :global(.tip) {
+    animation-name: tip;
+  }
+  .sketch :global(.seam) {
+    animation-name: seam;
+  }
+  .sketch :global(.chip) {
+    animation: var(--cycle) infinite;
+  }
+  .sketch :global(.chip-a) {
+    animation-name: chip-a;
+  }
+  .sketch :global(.chip-b) {
+    animation-name: chip-b;
+  }
+  .sketch :global(.chip-c) {
+    animation-name: chip-c;
+  }
+  .sketch :global(.closed) {
+    animation: closed var(--cycle) infinite;
+  }
+  .sketch :global(.ground) {
+    animation: ground var(--cycle) infinite;
+  }
+  .sketch :global(.half) {
+    animation: var(--cycle) infinite;
+  }
+  .sketch :global(.half-left) {
+    animation-name: half-left;
+  }
+  .sketch :global(.half-right) {
+    animation-name: half-right;
+  }
+  .sketch :global(.finder) {
+    animation: finder var(--cycle) infinite;
+  }
+  .sketch :global(.spark-a) {
+    animation: twinkle var(--cycle) ease-in-out infinite;
+  }
+  .sketch :global(.spark-b) {
+    animation: twinkle-b var(--cycle) ease-in-out infinite;
+  }
+  .sketch :global(.spark-c) {
+    animation: twinkle-c var(--cycle) ease-in-out infinite;
+  }
+  .sketch :global(.spark-burst) {
+    animation: burst var(--cycle) ease-out infinite;
+  }
+  /* Chips only exist in flight */
+  .sketch :global(.chips) {
+    display: inline;
+  }
+}
+
+.sketch :global(.chips) {
+  display: none;
+}
+
+@keyframes hammer {
+  0%, 4% { rotate: 0deg; animation-timing-function: ease-out; }
+  9% { rotate: -42deg; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
+  12% { rotate: 3deg; }
+  14% { rotate: 0deg; animation-timing-function: ease-out; }
+  19% { rotate: -42deg; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
+  22% { rotate: 3deg; }
+  24% { rotate: 0deg; animation-timing-function: ease-out; }
+  29% { rotate: -55deg; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
+  32% { rotate: 4deg; }
+  34%, 100% { rotate: 0deg; }
+}
+
+@keyframes chisel {
+  0%, 11.5%, 15%, 21.5%, 25%, 31.5%, 36%, 100% { translate: 0 0; }
+  12.5%, 22.5%, 32.5% { translate: 0 4px; }
+}
+
+@keyframes quake {
+  0%, 12%, 15%, 22%, 25%, 32%, 37%, 100% { translate: 0 0; }
+  12.8%, 22.8%, 32.8% { translate: -3px 2px; }
+  13.8%, 23.8%, 33.8% { translate: 3px 0; }
+  35% { translate: -2px 0; }
+}
+
+@keyframes star {
+  0%, 11.5%, 17%, 21.5%, 27%, 31.5%, 40%, 100% { opacity: 0; scale: 0.4; }
+  12.5%, 22.5% { opacity: 1; scale: 1.5; }
+  32.5% { opacity: 1; scale: 2; }
+  15%, 25%, 36% { opacity: 1; scale: 1; }
+}
+
+@keyframes crack {
+  0%, 12% { stroke-dashoffset: 1; opacity: 1; }
+  13.5%, 22% { stroke-dashoffset: 0.66; }
+  23.5%, 32% { stroke-dashoffset: 0.33; }
+  34%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  99%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes chip-a {
+  0%, 11.9%, 17.1%, 21.9%, 27.1%, 31.9%, 100% { opacity: 0; translate: 0 0; }
+  12%, 22%, 32% { opacity: 1; translate: 0 0; }
+  17%, 27% { opacity: 0; translate: -10px -48px; }
+  40% { opacity: 0; translate: -22px -70px; }
+}
+@keyframes chip-b {
+  0%, 11.9%, 17.1%, 21.9%, 27.1%, 31.9%, 100% { opacity: 0; translate: 0 0; }
+  12%, 22%, 32% { opacity: 1; translate: 0 0; }
+  17%, 27% { opacity: 0; translate: 52px -30px; }
+  40% { opacity: 0; translate: 82px -38px; }
+}
+@keyframes chip-c {
+  0%, 11.9%, 17.1%, 21.9%, 27.1%, 31.9%, 100% { opacity: 0; translate: 0 0; }
+  12%, 22%, 32% { opacity: 1; translate: 0 0; }
+  17%, 27% { opacity: 0; translate: 40px 8px; }
+  40% { opacity: 0; translate: 60px 24px; }
+}
+
+@keyframes stem {
+  0%, 36% { stroke-dashoffset: 1; opacity: 1; }
+  41%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  99%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes tip {
+  0%, 40.5% { stroke-dashoffset: 1; opacity: 0; }
+  41% { opacity: 1; }
+  44%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  99%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes closed {
+  0%, 42% { opacity: 0; translate: 0 -60px; animation-timing-function: ease-in; }
+  46% { opacity: 1; translate: 0 0; scale: 1.05 0.95; }
+  48%, 49% { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+  50.5% { rotate: -2.5deg; }
+  52% { rotate: 2.5deg; }
+  53.5% { rotate: -2.5deg; }
+  55.9% { opacity: 1; rotate: 0deg; }
+  56%, 100% { opacity: 0; }
+}
+@keyframes seam {
+  0%, 49% { stroke-dashoffset: 1; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+/* The halves start stacked where the uncut rock stood, then slide apart */
+@keyframes half-left {
+  0%, 55.9% { opacity: 0; translate: 130px 0; }
+  56% { opacity: 1; translate: 130px 0; animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1); }
+  64%, 95% { opacity: 1; translate: 0 0; }
+  99%, 100% { opacity: 0; translate: 0 0; }
+}
+@keyframes half-right {
+  0%, 55.9% { opacity: 0; translate: -130px 0; }
+  56% { opacity: 1; translate: -130px 0; animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1); }
+  64%, 95% { opacity: 1; translate: 0 0; }
+  99%, 100% { opacity: 0; translate: 0 0; }
+}
+@keyframes ground {
+  0%, 42% { opacity: 0; scale: 0.3 1; }
+  46%, 56% { opacity: 1; scale: 0.52 1; }
+  64%, 95% { opacity: 1; scale: 1; }
+  99%, 100% { opacity: 0; scale: 1; }
+}
+
+/* The little figure with the crystal steps in once the geode is open */
+@keyframes finder {
+  0%, 62% { opacity: 0; translate: 24px 0; animation-timing-function: ease-out; }
+  70%, 95% { opacity: 1; translate: 0 0; }
+  99%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes burst {
+  0%, 55% { opacity: 0; scale: 0.2; rotate: 0deg; }
+  58% { opacity: 1; scale: 1.3; }
+  65%, 100% { opacity: 0; scale: 1.7; rotate: 40deg; }
+}
+@keyframes twinkle {
+  0%, 63%, 71%, 79%, 87%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  67%, 83% { opacity: 1; scale: 1; rotate: 45deg; }
+}
+@keyframes twinkle-b {
+  0%, 67%, 75%, 83%, 91%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  71%, 87% { opacity: 1; scale: 1; rotate: 45deg; }
+}
+@keyframes twinkle-c {
+  0%, 71%, 79%, 87%, 95%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  75%, 91% { opacity: 1; scale: 1; rotate: 45deg; }
+}

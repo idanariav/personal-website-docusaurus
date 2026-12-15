@@ -4,7 +4,13 @@ import { Container } from '@mui/material';
 import PageHero from '../components/common/PageHero';
 import PillButton from '../components/common/PillButton';
 import Wave from '../components/common/Wave';
+import LabelHeading from '../components/common/LabelHeading';
+import FullFooter from '../components/footer/FullFooter';
+import { reveal } from '../components/common/reveal';
 import styles from './about.module.css';
+
+// The coloured page under each card, matching the services cards on the homepage
+const PAGE_COLORS = ['var(--aqua-400)', 'var(--sun)', 'var(--accent-bright)'];
 
 const pillars = [
   {
@@ -17,10 +23,10 @@ const pillars = [
     image: '/general/about_pen_sketch.png',
   },
   {
-    kicker: 'the code',
-    title: "Philosopher's Code",
+    kicker: 'the inspiration',
+    title: "The Idea Sketchbook",
     body: "Each sketch comes from somewhere — a newsletter exploring who we are, peaceful living, and creative life, translating timeless questions into practical insights.",
-    linkLabel: 'Read the latest issue →',
+    linkLabel: 'See what\'s coming →',
     linkHref: '/blog',
     external: false,
     image: '/general/about_code_sketch.png',
@@ -36,22 +42,27 @@ const pillars = [
   },
 ];
 
-function PillarCard({ kicker, title, body, linkLabel, linkHref, external, rotate, image }) {
+function PillarCard({ kicker, title, body, linkLabel, linkHref, external, rotate, image, page }) {
   return (
-    <div className={styles.pillarCard} style={{ transform: `rotate(${rotate}deg)` }}>
-      <div className={styles.pillarImageWrap}>
-        <img src={image} alt={title} className={styles.pillarImage} />
+    <div
+      className={styles.stack}
+      style={{ '--page': page, '--tilt': `${-rotate * 2}deg`, '--card-tilt': `${rotate}deg`, '--hover-tilt': `${rotate * 3}deg` }}
+    >
+      <div className={styles.pillarCard}>
+        <div className={styles.pillarImageWrap}>
+          <img src={image} alt={title} className={styles.pillarImage} />
+        </div>
+        <div className="eyebrow">{kicker}</div>
+        <h3 className={styles.pillarTitle}>{title}</h3>
+        <p className={styles.pillarBody}>{body}</p>
+        {external ? (
+          <a href={linkHref} className={styles.pillarLink} target="_blank" rel="noopener noreferrer">
+            {linkLabel}
+          </a>
+        ) : (
+          <Link to={linkHref} className={styles.pillarLink}>{linkLabel}</Link>
+        )}
       </div>
-      <div className="eyebrow">{kicker}</div>
-      <h3 className={styles.pillarTitle}>{title}</h3>
-      <p className={styles.pillarBody}>{body}</p>
-      {external ? (
-        <a href={linkHref} className={styles.pillarLink} target="_blank" rel="noopener noreferrer">
-          {linkLabel}
-        </a>
-      ) : (
-        <Link to={linkHref} className={styles.pillarLink}>{linkLabel}</Link>
-      )}
     </div>
   );
 }
@@ -60,7 +71,8 @@ export default function About() {
   return (
     <Layout
       title="About Me"
-      description="Learn more about Idan Ariav — data analyst, knowledge management consultant, and author of Philosopher's Code."
+      noFooter
+      description="Learn more about Idan Ariav — visual thinker and illustrator, and author of The Idea Sketchbook."
     >
       <PageHero
         band
@@ -80,9 +92,15 @@ export default function About() {
 
       <section className={styles.pillarsSection}>
         <Container maxWidth="lg">
+          <div className={styles.pillarsHeader} {...reveal()}>
+            <div className="eyebrow">the three sides of my work</div>
+            <LabelHeading>What I do</LabelHeading>
+          </div>
           <div className={styles.pillarsGrid}>
             {pillars.map((pillar, idx) => (
-              <PillarCard key={pillar.title} {...pillar} rotate={idx % 2 === 0 ? -0.5 : 0.6} />
+              <div key={pillar.title} {...reveal(idx * 110)}>
+                <PillarCard {...pillar} page={PAGE_COLORS[idx]} rotate={idx % 2 === 0 ? -0.5 : 0.6} />
+              </div>
             ))}
           </div>
         </Container>
@@ -90,17 +108,19 @@ export default function About() {
 
       <Wave from="var(--paper)" to="var(--aqua)" />
       <section className={styles.connectSection}>
-        <Container maxWidth="sm">
-          <h2 className={styles.connectTitle}>Let&apos;s connect</h2>
+        <Container maxWidth="sm" {...reveal()}>
+          <img src="/art/avatar-waving.svg" alt="" className={styles.waver} />
+          <LabelHeading tilt={1} className={styles.connectTitle}>Let&apos;s connect</LabelHeading>
           <p className={styles.connectBody}>
-            Exploring opportunities, setting up a knowledge system, or just want to talk about ideas — I&apos;d love to hear from you.
+            Looking for visuals, exploring a collaboration, or just want to talk about ideas — I&apos;d love to hear from you.
           </p>
           <div className={styles.ctaRow}>
             <PillButton variant="primary" to="/contactPage">Get in touch</PillButton>
-            <PillButton variant="secondary" to="/blog">Read the newsletter</PillButton>
+            <PillButton variant="secondary" to="/blog">About the newsletter</PillButton>
           </div>
         </Container>
       </section>
+      <FullFooter waveFrom="var(--aqua)" />
     </Layout>
   );
 }

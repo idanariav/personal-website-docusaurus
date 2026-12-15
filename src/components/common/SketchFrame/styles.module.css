@@ -25,13 +25,21 @@
   box-sizing: border-box;
   display: block;
   transform: rotate(var(--rotate, 0deg));
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.3s ease;
 }
 
 .link:hover .frame,
 .link:focus-visible .frame {
-  transform: rotate(0deg) translateY(-4px);
+  transform: rotate(calc(var(--rotate, 0deg) * -3)) translateY(-8px) scale(1.02);
   box-shadow: var(--shadow-sticker-lg);
+}
+
+.caption {
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.link:hover .caption {
+  transform: translateY(-4px) rotate(-1deg);
 }
 
 .link:focus-visible {
