@@ -6,7 +6,7 @@
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://idanariav.com/blog"/>
     <subtitle>Idan Ariav Blog</subtitle>
-    <icon>https://idanariav.com/general/favicon.ico</icon>
+    <icon>https://idanariav.com/favicon.ico</icon>
     <entry>
         <title type="html"><![CDATA[Between Fomo and Burnout]]></title>
         <id>https://idanariav.com/blog/fomo-and-burnout</id>
