@@ -36,6 +36,8 @@ export const services = [
     goodFor: ['Chapter openers', 'Concept illustrations', 'Diagrams'],
     samples: ['/sketches/grit-book-sketch.webp'],
     sampleAlt: 'Without grit, with grit — two figures digging, only one reaching the diamond',
+    art: '/art/service-book-illustrations.webp',
+    artAlt: 'Atomic Habits — daily progress as a few small steps, yearly results as a figure at the top of a mountain, reached by a staircase that curves steeply upward',
   },
   {
     slug: 'custom-work',

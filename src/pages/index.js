@@ -43,8 +43,7 @@ function HomepageHero() {
     >
       <NewsletterForm variant="hero" />
       <div className={styles.finePrint}>
-        Get <strong>The Idea Sketchbook</strong>, my newsletter: one idea, one sketch, straight to your inbox.{' '}
-        <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
+        Get <strong>The Idea Sketchbook</strong>, my newsletter: one idea, one sketch, straight to your inbox.
       </div>
     </PageHero>
   );
@@ -93,7 +92,6 @@ function DistillBand() {
             <strong>One idea, one sketch, straight to your inbox.</strong>
           </p>
           <NewsletterForm variant="section" buttonLabel="Send me the next one" className={styles.distillForm} />
-          <Link to="/blog" className={styles.finePrintLink}>Read past issues →</Link>
         </div>
       </div>
     </section>

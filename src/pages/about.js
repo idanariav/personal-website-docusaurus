@@ -26,7 +26,7 @@ const pillars = [
     kicker: 'the inspiration',
     title: "The Idea Sketchbook",
     body: "Each sketch comes from somewhere — a newsletter exploring who we are, peaceful living, and creative life, translating timeless questions into practical insights.",
-    linkLabel: 'Read the latest issue →',
+    linkLabel: 'See what\'s coming →',
     linkHref: '/blog',
     external: false,
     image: '/general/about_code_sketch.png',
@@ -116,7 +116,7 @@ export default function About() {
           </p>
           <div className={styles.ctaRow}>
             <PillButton variant="primary" to="/contactPage">Get in touch</PillButton>
-            <PillButton variant="secondary" to="/blog">Read the newsletter</PillButton>
+            <PillButton variant="secondary" to="/blog">About the newsletter</PillButton>
           </div>
         </Container>
       </section>
